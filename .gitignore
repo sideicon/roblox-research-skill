@@ -1,0 +1,20 @@
+# Local Python and editor files
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local installations, live studies and release artifacts
+.agents/
+.codex/
+.env
+.env.*
+/Roblox Research/
+/dist/
+*.zip
+*.tmp

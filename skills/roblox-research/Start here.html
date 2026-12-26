@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Roblox Research · Start here</title>
+<style>
+*{box-sizing:border-box}
+:root{--deep:#0b3138;--ink:#123038;--muted:#496268;--teal:#00685a;--line:#cfdfda;--paper:#f2f6f3;--mint:#e0f5ec}
+body{font:16px/1.5 system-ui,sans-serif;color:var(--ink);margin:0;background:var(--paper)}
+h1,h2,h3,p,ul,ol{margin:0}main,.hero,footer{max-width:1140px;width:92%;margin:auto}header{background:var(--deep);color:white}
+.hero{padding:24px 0 33px}.brand,nav,.bar,.tabs,.head,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:720;letter-spacing:-.02em}.brand:before{content:"";width:13px;height:13px;border:5px solid #89edc4;transform:rotate(12deg);border-radius:5px}
+.bar,.head{justify-content:space-between}nav{gap:23px}nav a{color:#b8f6de;font-size:14px;text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-size:clamp(31px,4.6vw,51px);line-height:1.1;letter-spacing:-.048em;margin:28px 0 10px}
+h2{font-size:22px;line-height:1.22;letter-spacing:-.03em}h3{font-size:17px;line-height:1.34}
+.hero p{color:#d7eae7;max-width:760px}main{padding:24px 0}
+.card,details{border-radius:18px;padding:24px;background:white;border:1px solid var(--line);min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:20px}
+.eyebrow{display:block;font-size:12px;font-weight:740;letter-spacing:.08em;text-transform:uppercase;color:#15604f;margin-bottom:9px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;background:#e8efec;gap:2px;border-radius:12px;margin:16px 0 20px}
+button,input,select,textarea{font:inherit;color:inherit}button,.btn,select,summary{cursor:pointer}
+button,.btn{display:inline-block;font-size:15px;border:0;border-radius:9px;font-weight:650;padding:11px 15px;min-height:44px}
+.tabs button{padding:8px 4px;background:none;color:#3f5b60;font-size:14px}
+.tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #143b3422;color:var(--teal)}
+.tabs button:hover{background:#f5fdf8}.primary{background:var(--teal);color:white}.primary:hover{background:#07483e}
+.link{background:none;text-decoration:underline;text-underline-offset:3px;padding:6px 0;color:var(--teal);min-height:36px;font-size:14px}
+a{color:var(--teal);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #c47608;outline-offset:3px}
+label{font-weight:680;font-size:15px;display:block}select,textarea{display:block;padding:11px 12px;border:1px solid #92aca5;border-radius:10px;background:white;min-height:46px;width:100%;margin-top:6px;font-weight:430;font-size:16px}
+textarea{resize:vertical;line-height:1.42;margin-top:3px}textarea::placeholder{color:#647479}
+select{padding-right:2px}.note,footer,.tool p,details{font-size:14px;color:var(--muted)}
+#tip{margin:7px 0 14px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.language{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.language input{flex:1;min-width:150px;border:1px solid #92aca5;border-radius:10px;padding:9px 12px;min-height:44px}
+#prompt{background:#f5f8f7;margin:8px 0 13px;resize:vertical;font:14px/1.54 ui-monospace,monospace;overflow-wrap:anywhere}
+#status{font-weight:550;font-size:14px;color:var(--teal);flex:1;min-width:145px}
+blockquote{padding-left:16px;border-left:3px solid #73bca6;margin:12px 0 16px}
+.result{margin-top:20px;border-top:1px solid var(--line);padding-top:17px}
+.result label{font-weight:650}
+.stack{display:grid;gap:18px;align-content:start}
+.coach{background:#def2eb;border-color:#c6e5da}
+.coach p{margin:12px 0 2px;font-size:15px}.coach h3{margin-top:15px}
+.tool{display:block;border-top:1px solid var(--line);padding-top:15px;margin-top:15px;text-decoration:none}
+.tool h3{display:flex;align-items:center;justify-content:space-between}
+.tool h3:after{content:"↗";font-size:19px}.tool p{margin-top:4px}
+.tool:hover h3{text-decoration:underline}.tool:hover p{color:#123536}
+details{margin-top:18px;padding:16px 21px}summary{font-size:16px;color:var(--ink);font-weight:690}
+details p,details li,details h3{margin-top:10px}details h3{color:var(--ink)}
+ol,ul{padding-left:21px}code{padding:1px 5px;border-radius:5px;background:#edf4f2;color:#234541;overflow-wrap:anywhere}
+footer{padding:0 0 25px}.heading{margin-bottom:4px}
+@media(max-width:895px){.grid{grid-template-columns:1fr}.stack{grid-template-columns:1fr 1fr}.card{padding:19px}}
+@media(max-width:610px){.hero{padding:19px 0 22px}nav{gap:14px}h1{margin-top:20px}.stack,.controls{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}.grid{gap:15px}.card,details{padding:16px}main{padding:15px 0}.tabs button{min-height:42px}.controls{gap:10px}.actions{align-items:flex-start}#status{min-width:100%}.head{gap:3px}h2{font-size:21px}.head .link{min-height:38px}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="bar"><div class="brand">Roblox Research</div>
+<nav aria-label="Quick links"><a href="#setup">Install the skill</a><a href="#tools">Offline tools</a><a href="#help">Help</a></nav></div>
+<h1>What do you want to figure out?</h1>
+<p>Start with a game type or a problem. Copy the prompt into your assistant to run the research. This page works offline and sends nothing.</p>
+</div></header>
+<main>
+<noscript>With JavaScript disabled, use the installation steps below and type <code>$roblox-research co-op fishing</code> in Codex.</noscript>
+<div class="grid">
+<section class="card">
+<h2>Make a prompt</h2>
+<div class="tabs" role="group" aria-label="Research goal">
+<button data-mode="idea" aria-pressed="true">New idea</button>
+<button data-mode="compare" aria-pressed="false">Compare ideas</button>
+<button data-mode="motivation" aria-pressed="false">Why play?</button>
+<button data-mode="review" aria-pressed="false">Fun &amp; polish</button>
+<button data-mode="trend" aria-pressed="false">Live trends</button>
+<button data-mode="numbers" aria-pressed="false">My numbers</button>
+</div>
+<div class="head"><label id="topicLabel" for="topic">Game type</label><button class="link" id="example">Use example</button></div>
+<textarea id="topic" rows="2" placeholder="e.g. co-op fishing" aria-describedby="tip" dir="auto"></textarea>
+<p class="note" id="tip">A genre is enough. Add a team size, audience or time limit if it matters.</p>
+<div class="controls">
+<label>Where will you use it?
+<select id="host"><option value="skill">Codex with the skill</option><option value="other">Chat without the skill</option></select>
+</label>
+<label>How much detail?
+<select id="length"><option value="auto">Recommended</option><option value="quick">Short chat answer</option><option value="deep">Detailed study</option></select>
+</label>
+<label class="language">Reply language (optional)<input id="language" type="text" maxlength="60" placeholder="Auto, Español, Português…" dir="auto"></label>
+</div>
+<div class="result">
+<label for="prompt" id="promptLabel">Your prompt</label>
+<textarea id="prompt" rows="3" readonly spellcheck="false"></textarea>
+<div class="actions"><button id="copy" class="primary">Copy prompt</button><span role="status" id="status"></span></div>
+<p class="note" id="hint" style="margin-top:10px"></p>
+</div>
+</section>
+<div class="stack">
+<section class="card coach" aria-labelledby="sampleTitle">
+<span class="eyebrow">Worked example</span><h2 id="sampleTitle">What’s pulling the boat?</h2>
+<div id="worked" aria-live="polite"></div>
+</section>
+<section id="tools" class="card">
+<h2 class="heading">Use now, offline</h2>
+<p class="note">Open these after extracting the whole folder.</p>
+<a class="tool" href="assets/First%20pick.html"><h3>Which game would you open?</h3><p>Test 2–5 ideas with players before building. Compare premises or titles separately.</p></a>
+<a class="tool" href="assets/Why%20play.html"><h3>Why would a player do that?</h3><p>Follow an action to a payoff the player cares about. Find the weak link and plan a test.</p></a>
+<a class="tool" href="assets/Fun%20check.html"><h3>Rate a game loop</h3><p>Score one scene, find its weak point and save a playtest plan.</p></a>
+<a class="tool" href="assets/CCU%20check.html"><h3>Explain a CCU change</h3><p>Compare player counts and minutes across two full days.</p></a>
+</section>
+</div>
+</div>
+<details id="first"><summary>Find out why someone would click</summary>
+<p>A person can understand an idea perfectly and still skip it. Try this before spending time on artwork or code.</p>
+<ol>
+<li>Use <b>Compare ideas</b> for competing one-line pitches. Or start with your own. Paste the working titles and pitches into <a href="assets/First%20pick.html">First pick</a>.</li>
+<li>Select <b>Premises only</b> and open the ballot before showing the screen. Each person can pick one or keep scrolling. Avoid explaining the choices first.</li>
+<li>Compare what players expected to do with the first minute of your game. If the player expected to steer a shark but the opening is a fishing progress bar, change what they get to do or change your pitch.</li>
+<li>Export before closing. Try titles later with fresh players. A handful of answers can help narrow a prototype. You still need to watch people play.</li>
+</ol></details>
+<details id="practice">
+<summary>Try a polish lesson with one friend</summary>
+<p><b>Example</b> · An obby works, but one missed jump sends a player back to the start. They quit after the first fall. Find out whether the jump, the wait or the lack of a new move bothers them.</p>
+<ol>
+<li><b>Watch one attempt.</b> Save a copy of the build in Studio. Let a friend try the jump without hints. Ask where they thought they would land. If a visible ledge fails to catch them, check its collision first.</li>
+<li><b>Change one thing.</b> In the copy, move the existing checkpoint to a straight stretch before the jump, facing the landing. Leave enough room to get up to speed. Keep the gap and reward unchanged.</li>
+<li><b>Make the comparison.</b> Use the same device and mute sound. Time each fall until the friend can try the jump again. Let them stop whenever they want. Watch whether they change their run-up or just repeat the same mistake.</li>
+<li><b>Decide.</b> If they retry voluntarily and try a new approach, keep the shorter return for another test. If they get back faster but still can’t tell where to jump, try a visible takeoff mark. If they understand it and feel bored, test a choice between two landings.</li>
+</ol>
+<p>Ask which moment they’d repeat and why. One friend can show you a confusing moment. Use the <a href="assets/Fun%20check.html">fun worksheet</a> to record the observation separately from your prediction.</p>
+</details>
+<details id="setup">
+<summary>Install or update in Codex</summary>
+<ol>
+<li>Open the extracted download. In a GitHub download use <code>skills/roblox-research</code>. In the smaller skill ZIP use <code>roblox-research</code>. The right folder contains <code>SKILL.md</code> and this page side by side. Copy the whole folder.</li>
+<li>For personal use, put the folder inside <code>~/.agents/skills/</code>. On Windows the final file is <code>%USERPROFILE%\.agents\skills\roblox-research\SKILL.md</code>. For just one project use <code>.agents/skills/</code> inside that project. Create the <code>.agents</code> and <code>skills</code> folders if missing. For an update, preserve any local changes and replace your existing copy in its recognized location. Keep one installed copy.</li>
+<li>Open a new Codex chat and try <code>$roblox-research co-op fishing</code>. The answer should suggest a playable first scene, show supporting evidence and name a test. If the skill is missing, check for nested duplicate folders and restart Codex. <a href="https://developers.openai.com/codex/skills/" rel="noreferrer">OpenAI skill guide</a></li>
+</ol>
+<p>No Roblox login or API key is required. Python 3.9+ enables automatic data captures and HTML reports. The assistant can research manually with web access. Live data needs an internet connection. The offline tools above work directly in a browser with JavaScript.</p>
+</details>
+<details id="help"><summary>Getting useful results and fixing common issues</summary>
+<h3>What should I send?</h3>
+<p>For an idea, a genre alone is enough. For an existing game, describe what a player sees, does, earns and can try next, or provide a short recording. Use anonymized totals for a data question. Do not include credentials or private player details.</p>
+<h3>What if I have no skill installed?</h3>
+<p>Choose “Chat without the skill” to get a self-contained prompt for an assistant. It can guide a similar analysis. Automatic charts, helper scripts and saved reports depend on the installed skill and host capabilities. For an offline exercise, open the game loop worksheet, score a familiar scene and export your notes.</p>
+<h3>Where are my results?</h3>
+<p>Look in chat for focused answers. Full studies in writable projects usually include a dated folder under <code>Roblox Research</code>. Start with <code>Brief.md</code>. Open HTML files in your browser. If images expire, use the linked game listings. An archived report stays dated until you request a new study.</p>
+<h3>How do I keep research offline?</h3>
+<p>Include “Offline. Use only the material I provide.” in your question. An installed skill can produce a provisional design brief and blank playtest sheet without fetching any data. A current trend check requires web access. Pasting your prompt into a hosted assistant shares the prompt with that service.</p>
+<h3>Why is part of a report missing?</h3>
+<p>Ask for a chat-only answer if file tools are unavailable. Without web access, ask for a provisional design critique. Incomplete creator feeds and private game statistics remain unknown. Even high current concurrent users (CCU) cannot establish why players came back.</p>
+</details>
+</main>
+<footer>Independent research tool for Roblox creators. Only paste material you want to share with your chosen assistant.</footer>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data={
+idea:{
+ label:"Game type",example:"co-op fishing",tip:"A genre is enough. Add a team size, audience or time limit if it matters.",
+ title:"What’s pulling the boat?",lesson:"Your fishing partner hooks a shark. You’re on water skis behind it, steering it away from the rocks.",action:"Show a harbor and a bigger fin on the first ride. Let the rider decide whether to bring the catch home or chase a bigger one.",test:"Once they land the shark, do they want another run with the same gear?",
+ short:s=>s,
+ plain:s=>"Research this Roblox game idea. "+s+"\nCompare distinct reasons to open the game before choosing. Lead with one player-facing sentence. Check the closest existing games, live player counts, recent creator videos and sustained activity using dated sources. Explain what sets the first playable decision apart, what could make me skip the idea and what changes after a complete win. Give one Studio fix, a fair free progression path, an honest thumbnail and a voluntary replay test I can run with one friend."
+},
+compare:{
+ label:"Audience, game type or pitches (optional)",example:"One week to build for friends who like survival games",tip:"Paste competing ideas or leave this blank to explore current trends. Add constraints only if they matter.",
+ title:"Which would you open?",lesson:"One game lets you hide your monster from the neighbors. Another lets you build a restaurant for giants. These appeal to different desires.",action:"Let players pick between plain pitches without showing artwork or your favorite. Include a way to pass.",test:"Does their expected first action match what you plan to build?",
+ short:s=>"Compare "+(s?"Roblox game premises for this brief. "+s:"three new Roblox game premises based on current trends.")+"\nUse my options if supplied. Otherwise create three distinct choices. Show equally short pitches first, then recommend one to test. Explain why I might skip it and what changes after winning.",
+ plain:s=>"Compare Roblox ideas. "+(s||"Use current Roblox trends.")+"\nUse my pitches if supplied. Otherwise create three distinct ideas. Show equally short one-line pitches first. Compare the closest existing games using dated sources, reasons to click or skip, what players actually do on arrival and why they would return after a clean win. Recommend one and give a fair first-choice test that allows skipping every option."
+},
+motivation:{
+ label:"An action and what it earns",example:"Players mine rocks for coins to buy a stronger pickaxe. The pickaxe mines rocks faster.",tip:"A single action is enough. Add an alternative, a cost or a behavior you’ve seen if you know one.",
+ title:"Why mine another rock?",lesson:"A faster pickaxe matters if it helps me reach something I want. What can I see from the first tunnel that I can’t get to yet?",action:"Put a fossil behind cracked crystal. Let the player borrow the tool to free one piece and see where it fits in the museum.",test:"With equal payouts, do players choose the fast coin tunnel or return to finish the skeleton? Ask what they were trying to do.",
+ short:s=>"Why would a player want to do this? "+s+"\nCheck what I’m actually incentivizing. Give me one design question, your proposed fix and a way to test the reason.",
+ plain:s=>"Review player motivation in my Roblox game. "+s+"\nGive one plausible reason in a player’s words, marked as a hypothesis. Explain why they would choose this over an easier option or stopping, what they can see before acting, what any reward lets them do and why that matters. Check whether the easiest way to earn it skips the intended play. Ask me one specific design question, answer it provisionally, and suggest one change and an observation that could prove the explanation wrong."
+},
+review:{
+ label:"One playable moment",example:"I collect coins automatically and step on one glowing pad for a faster dropper. Then I repeat.",tip:"Describe one action and its consequence. Mention any observation or feedback you have.",
+ title:"The glowing pad",lesson:"The pad is easy to find. Every purchase makes the same machine faster, so the player has little to decide.",action:"Make crates queue before packing. Let the player move one boost between the dropper and the packer.",test:"Can a new player point to the bottleneck and choose a different boost when it moves?",
+ short:s=>"Rate the fun and show me what to polish first in Studio. "+s,
+ plain:s=>"Review this Roblox loop. "+s+"\nRate control and clarity, agency, payoff, learning or expression, and desire to continue from 0 to 2 each. Explain each rating. Leave unknowns unscored and give a total only with all five. Separate potential from actual player enjoyment. Identify the earliest problem, teach one Studio change step by step and give a retest with a clear pass condition."
+},
+trend:{
+ label:"Genre or audience (optional)",example:"Co-op horror on mobile",tip:"Leave this blank for all Roblox genres. Add a region or creator audience to focus the search.",
+ title:"Big today or growing?",lesson:"A game could lead the concurrent player chart without appearing in recent videos from a small creator sample.",action:"Compare both Roblox charts, then check for coverage beyond the original channels.",test:"Do several different creators show the same action? What would keep a new player interested once the surprise is gone?",
+ short:s=>"What's trending on Roblox right now? Compare CCU, recent growth and creator videos."+(s?" Focus on "+s+".":""),
+ plain:s=>"Check Roblox trends today"+(s?" for "+s:"")+". Compare Top Playing Now, Top Trending, multiday activity and recent creator videos. Use dated direct links, report the sample and separate actual play from mere mentions. Explain where popularity and creator attention differ. Avoid claims about traffic sources without evidence."
+},
+numbers:{
+ label:"Two comparable days",example:"Last Monday 12,000 daily players, 15 minutes per player. This Monday 8,400 daily players, 17 minutes per player.",tip:"Use anonymized totals. Minutes means total play per active player that day, across all sessions.",
+ title:"More minutes, fewer players",lesson:"In the example, daily players fell 30% while minutes per active player rose from 15 to 17. Average CCU fell from 125 to 99.2.",action:"Check whether the missing 3,600 daily players were new arrivals or returning players.",test:"Compare another ordinary Monday before changing the core loop.",
+ short:s=>"Explain the CCU change using my numbers only. What should I check first? "+s,
+ plain:s=>"Analyze only my Roblox numbers. "+s+"\nVerify units and complete windows. For a full 24-hour day calculate average concurrent users as daily active players times total daily minutes per active player divided by 1440. State what changed, which split to inspect first and what would change your advice. Never infer cohort retention from CCU."
+}
+};
+let mode="idea";
+const drafts={};
+function draw(){
+ const d=data[mode],topic=el("topic").value.trim(),demo=!topic&&!["trend","compare"].includes(mode),s=demo?d.example:topic;
+ const skill=el("host").value==="skill",length=el("length").value;
+ const language=el("language").value.trim();
+ const reply=language?"\nReply in "+language+".":topic&&(!skill||mode!=="idea"||length!=="auto")?"\nReply in the language of the topic I entered.":"";
+ const base=skill?"$roblox-research "+d.short(s):d.plain(s)+" State assumptions and unavailable evidence. Never invent sources or measurements.";
+ const extra=length==="quick"?" Keep it under 250 words, chat only.":length==="deep"?" Give a detailed study with practical next steps.":"";
+ const ballot=mode==="compare"&&skill&&length!=="quick"?" Include a ready-to-use First pick ballot if files are available.":"";
+ const why=!skill&&["idea","review","compare"].includes(mode)?" Explain why a player would choose the main action and what its payoff lets them do.":"";
+ el("prompt").value=base+why+ballot+extra+reply;
+ el("prompt").rows=el("prompt").value.length>175?7:3;
+ el("promptLabel").textContent=demo?"Example prompt · type above to personalize":"Your prompt";
+ el("copy").textContent=demo?"Copy example":"Copy prompt";
+ el("hint").textContent=skill?"Paste into Codex with Roblox Research installed. Live research needs web access.":"Paste into an assistant. This prompt works without the installed scripts. Live research needs a web-enabled assistant.";
+ el("status").textContent="";
+}
+function choose(next){
+ drafts[mode]=el("topic").value;mode=next;
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+ const d=data[mode];el("topicLabel").textContent=d.label;el("tip").textContent=d.tip;
+ el("topic").value=drafts[mode]||"";el("topic").placeholder=d.example;
+ el("sampleTitle").textContent=d.title;el("worked").replaceChildren();
+ for(const [k,t] of [["",d.lesson],["Try first",d.action],["What to watch",d.test]]){
+   if(k){const h=document.createElement("h3");h.textContent=k;el("worked").append(h)}
+   const p=document.createElement("p");p.textContent=t;el("worked").append(p)
+ }
+ draw();
+}
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.mode)));
+el("example").onclick=()=>{if(el("topic").value.trim()&&el("topic").value!==data[mode].example){el("status").textContent="Clear your text first to load the example.";el("topic").focus();return}el("topic").value=data[mode].example;draw()};
+for(const key of ["topic","host","length","language"])el(key).addEventListener("input",draw);
+el("copy").onclick=async()=>{
+ const box=el("prompt");
+ try{await navigator.clipboard.writeText(box.value);el("status").textContent="Copied. Paste it into your assistant."}
+ catch{box.focus();box.select();box.setSelectionRange(0,box.value.length);el("status").textContent="Prompt selected. Use Copy or press Ctrl+C / ⌘C."}
+};
+function showSection(hash){
+ const t=document.getElementById(hash.slice(1));
+ if(t?.tagName==="DETAILS")t.open=true;
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>showSection(a.hash)));
+window.addEventListener("hashchange",()=>showSection(location.hash));
+showSection(location.hash);
+if(new URLSearchParams(location.search).get("host")==="other")el("host").value="other";
+choose(mode);
+</script>
+</body></html>

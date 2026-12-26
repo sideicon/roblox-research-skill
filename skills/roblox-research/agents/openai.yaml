@@ -1,0 +1,4 @@
+interface:
+  display_name: "Roblox Research"
+  short_description: "Compare Roblox trends, ideas, player motivation and fun"
+  default_prompt: "$roblox-research co-op horror"

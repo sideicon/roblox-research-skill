@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CCU check | Roblox Research</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#102d35;--dark:#0b3138;--dim:#47626a;--teal:#00695e;--mint:#def5ea;--line:#cbdcd7;--paper:#f4f6f2}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+header{background:var(--dark);color:white}
+.wrap,main,footer{width:min(1120px,93%);margin:auto}
+.wrap{padding:26px 0 30px}
+.brand,.row,.actions{display:flex;align-items:center;gap:12px}
+.brand{font-size:15px;font-weight:700;margin-bottom:20px}
+.brand small{font-weight:450;border-left:1px solid #628186;padding-left:12px;color:#c3ddde}
+.mark{width:22px;height:22px;transform:rotate(12deg);border:5px solid #85ebc2;border-radius:5px}
+.row{justify-content:space-between;flex-wrap:wrap}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.045em;line-height:1.1;margin-bottom:9px}
+h2{font-size:21px;letter-spacing:-.03em;line-height:1.25}
+header p{color:#d4e9e6}
+.badge{font-size:13px;font-weight:600;color:#9cf2cd;border:1px solid #477075;padding:6px 12px;border-radius:30px}
+main{margin:22px auto}
+.columns{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{border:1px solid var(--line);border-radius:17px;background:white;padding:22px;min-width:0}
+.actions{gap:8px}
+input,button{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{background:var(--teal);color:white;border:1px solid var(--teal);font-size:15px;font-weight:650;min-height:44px;padding:8px 14px;border-radius:10px}
+button:hover{background:#064c46}
+button.secondary{background:white;color:var(--teal)}
+button.secondary:hover{background:#e4f3ee}
+:focus-visible{outline:3px solid #007670;outline-offset:3px}
+.sub,footer,details p,.metric span{color:var(--dim);font-size:14px}
+.sub{margin-top:12px}
+#exampleNote{background:#fff4dd;color:#734711;border-radius:9px;padding:8px 12px;font-weight:600}
+.fields{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:17px 12px;align-items:center;margin-top:20px}
+.day{color:var(--dim);text-align:right;font-size:14px;font-weight:650}
+#day1{grid-column:2}
+.metric{font-size:15px;font-weight:650;line-height:1.35}
+.metric span{display:block;font-size:13px;font-weight:450;margin-top:3px}
+input{display:block;min-width:0;width:100%;border:1px solid #96ada8;border-radius:9px;min-height:48px;padding:10px;text-align:right;font-weight:600;background:white}
+input[aria-invalid="true"]{border-color:#a32915;background:#fff8f6}
+.value{text-align:right;overflow-wrap:anywhere;font-size:16px;font-weight:650}
+.rule{grid-column:1/-1;border-top:1px solid var(--line)}
+.optional{display:inline-block;border-radius:6px;font-size:12px;padding:2px 6px;font-weight:600;color:var(--teal);background:var(--mint)}
+#errors{padding-left:19px;color:#a32915;font-size:14px;margin-top:14px;font-weight:600}
+#errors:empty{display:none}
+.summary{background:#e0f2eb;border-color:#bcded2}
+.eyebrow{color:#13584e;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:12px}
+#change{font-size:clamp(30px,4vw,43px);font-weight:750;line-height:1.12;letter-spacing:-.04em;margin:7px 0;overflow-wrap:anywhere}
+#absolute{font-size:15px}
+.reading{margin-top:17px}
+.reading strong{font-size:19px;overflow-wrap:anywhere}
+.track{height:10px;background:#c4e3d7;border-radius:8px;margin-top:5px;overflow:hidden}
+.track span{display:block;height:100%;background:var(--teal);width:0}
+#bar1{background:#547d78}
+.deltas{border-top:1px solid #b1d3c8;padding-top:14px;margin-top:20px;display:grid;gap:6px;font-size:15px}
+.deltas b{overflow-wrap:anywhere}
+.advice{margin-top:15px}
+#focus{margin:8px 0}
+#next{font-size:15px}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}
+summary{font-size:15px;font-weight:650;color:var(--teal)}
+details p{margin-top:9px}
+footer{border-top:1px solid var(--line);padding:16px 0 28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{display:none}
+noscript{display:block;margin-bottom:16px}
+@media(max-width:970px){.card{padding:17px}.columns{gap:14px}.fields{gap:15px 9px}}
+@media(max-width:850px){
+  .columns{grid-template-columns:minmax(0,1fr)}.wrap{padding:22px 0}.badge{font-size:12px;padding:4px 9px}
+  .skip{display:inline-block;padding:12px 0 0;color:var(--teal);font-size:15px;font-weight:650}
+  .brand{gap:9px}.fields{margin-top:12px}
+}
+@media(max-width:520px){
+  .card{padding:15px}.brand small{font-size:12px}.brand{font-size:14px}header p{font-size:15px}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px}
+  .metric{grid-column:1/-1;margin-top:5px}.metric span{display:inline;margin-left:5px}
+  #day1{grid-column:1}.day{text-align:left;border-bottom:1px solid var(--line);padding-bottom:5px}
+  input,.value{text-align:left}.rule{margin-top:6px}button{font-size:14px}
+}
+@media print{body{background:white}.actions,.skip,.badge{display:none}header,header p,.brand small{color:var(--ink);background:white}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>Roblox Research <small>Analytics worksheet</small></div>
+  <div class="row"><div><h1>CCU check</h1><p>See how player counts and time played changed average concurrent users (CCU).</p></div><span class="badge">Offline · No autosave</span></div>
+</div></header>
+<main>
+<noscript>Enable JavaScript to compare days. This worksheet runs entirely offline.</noscript>
+<div class="columns">
+  <form class="card" id="check" autocomplete="off" aria-labelledby="compare">
+    <div class="row">
+      <h2 id="compare">Two full days</h2>
+      <div class="actions">
+        <button type="button" id="example">Load example</button>
+        <button type="button" id="clear" class="secondary">Clear</button>
+      </div>
+    </div>
+    <p class="sub">Pick two complete 24-hour days. Match the weekday, time zone and filters. Leave unknown values blank.</p>
+    <p class="sub" id="exampleNote" role="status" hidden>Example · Two Mondays, one week apart</p>
+    <a class="skip" href="#results">Jump to results ↓</a>
+    <div class="fields">
+      <div class="day" id="day1">Earlier day</div><div class="day" id="day2">Later day</div>
+      <div class="metric" id="dauLabel">Daily active users<span>Count each player once.</span></div>
+      <input id="dau1" type="text" inputmode="numeric" aria-labelledby="day1 dauLabel" aria-describedby="errors">
+      <input id="dau2" type="text" inputmode="numeric" aria-labelledby="day2 dauLabel" aria-describedby="errors">
+      <div class="metric" id="minutesLabel">Minutes per active user<span>Average daily total across all sessions, such as 12.5</span></div>
+      <input id="minutes1" type="text" inputmode="decimal" aria-labelledby="day1 minutesLabel" aria-describedby="errors">
+      <input id="minutes2" type="text" inputmode="decimal" aria-labelledby="day2 minutesLabel" aria-describedby="errors">
+      <div class="metric" id="totalLabel">Player-minutes<span>Total time in the game</span></div>
+      <div class="value" id="total1">—</div><div class="value" id="total2">—</div>
+      <div class="rule"></div>
+      <div class="metric" id="newLabel">New players <b class="optional">Optional</b><span>First-ever players in that day’s active users</span></div>
+      <input id="new1" type="text" inputmode="numeric" aria-labelledby="day1 newLabel" aria-describedby="errors">
+      <input id="new2" type="text" inputmode="numeric" aria-labelledby="day2 newLabel" aria-describedby="errors">
+      <div class="metric">Returning players<span>Active users minus new players</span></div>
+      <div class="value" id="returning1">—</div><div class="value" id="returning2">—</div>
+    </div>
+    <ul id="errors" role="alert"></ul>
+    <details>
+      <summary>Why can D1 retention rise while CCU falls?</summary>
+      <p>D1 measures the share of first-time players who come back the next calendar day. A smaller group can have a higher return rate and still bring back fewer people.</p>
+      <p>For Monday’s next-day returns, compare Sunday’s first-time player count and the number who came back on Monday. Wait for Monday to finish. Monday’s returning players also include people who first joined before Sunday.</p>
+    </details>
+  </form>
+  <aside aria-label="Results and next check">
+    <section class="card summary" id="results" tabindex="-1" aria-labelledby="average">
+      <h2 class="eyebrow" id="average">Average CCU</h2>
+      <p id="change">—</p>
+      <p id="absolute">Enter each day’s active users and minutes per active user to compare.</p>
+      <div class="reading">
+        <div class="row"><span>Earlier day</span><strong id="ccu1">—</strong></div>
+        <div class="track" aria-hidden="true"><span id="bar1"></span></div>
+      </div>
+      <div class="reading">
+        <div class="row"><span>Later day</span><strong id="ccu2">—</strong></div>
+        <div class="track" aria-hidden="true"><span id="bar2"></span></div>
+      </div>
+      <div class="deltas">
+        <div class="row"><span>Active users</span><b id="playersDiff">—</b></div>
+        <div class="row"><span>Minutes per active user</span><b id="minutesDiff">—</b></div>
+        <div class="row" id="newRow" hidden><span>New players</span><b id="newDiff"></b></div>
+        <div class="row" id="returningRow" hidden><span>Returning players</span><b id="returningDiff"></b></div>
+      </div>
+    </section>
+    <section class="card advice" aria-labelledby="focus">
+      <p class="eyebrow">First check</p>
+      <h2 id="focus">Where did the change happen?</h2>
+      <p id="next">Compare both days to see what to investigate first. Add new-player counts to separate first visits from returns.</p>
+    </section>
+    <p class="sr" id="status" role="status" aria-atomic="true"></p>
+  </aside>
+</div>
+</main>
+<footer>Average CCU = daily active users × average daily minutes per active user ÷ 1,440. Count only minutes inside each day. Rounded inputs give estimates. This page saves and sends nothing.</footer>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const put = (id, value) => { el(id).textContent = value; };
+const form = el("check");
+const inputs = Array.from(form.querySelectorAll("input"));
+const format = new Intl.NumberFormat("en-US", {maximumFractionDigits: 2});
+const percent = new Intl.NumberFormat("en-US", {maximumFractionDigits: 1});
+const number = x => x === null ? "—" : x > 0 && x < .01 ? "<0.01" : format.format(x);
+const present = x => x !== null;
+// Ignore rounding noise from multiplying fractional minutes.
+const equal = (x, y) => Math.abs(x - y) <= 4 * Number.EPSILON * Math.max(Math.abs(x), Math.abs(y));
+function difference(x, y) {
+  if (!present(x) || !present(y)) return "—";
+  if (equal(x, y)) return "0";
+  const size = Math.abs(y - x);
+  if (size < .01) return y > x ? "Up by <0.01" : "Down by <0.01";
+  return (y > x ? "+" : "−") + number(size);
+}
+function rate(x, y) {
+  if (!present(x) || !present(y)) return "—";
+  if (!x) return y ? "Up from zero" : "Both zero";
+  if (equal(x, y)) return "0%";
+  const size = Math.abs(y - x) / x * 100;
+  if (size < .1) return (y > x ? "Up" : "Down") + " <0.1%";
+  if (y > 0 && y < x && size > 99.95) return "Down >99.9%";
+  return (y > x ? "+" : "−") + percent.format(size) + "%";
+}
+function delta(x, y) {
+  const amount = difference(x, y);
+  return !x || !present(y) || equal(x, y) ? amount : amount + " (" + rate(x, y) + ")";
+}
+function invalid(id, message) {
+  el(id).setAttribute("aria-invalid", "true");
+  const li = document.createElement("li");
+  li.textContent = el("day" + id.slice(-1)).textContent + " · " + message;
+  el("errors").append(li);
+  return null;
+}
+function read(id) {
+  const raw = el(id).value.trim();
+  if (!raw) return null;
+  const minutes = id.startsWith("minutes");
+  const parts = raw.split(".");
+  const integer = parts[0];
+  const grouped = /^\d{1,3}(?:,\d{3})+$|^\d{1,3}(?:[ \u00a0\u202f]\d{3})+$/.test(integer);
+  const validInteger = /^\d+$/.test(integer) || grouped || (minutes && !integer && parts[1]);
+  const validFraction = parts.length === 1 || (minutes && parts.length === 2 && /^\d+$/.test(parts[1]));
+  const value = Number(raw.replace(/[, \u00a0\u202f]/g, ""));
+  if (!validInteger || !validFraction || !Number.isFinite(value) || (!minutes && !Number.isSafeInteger(value))) {
+    if (minutes) return invalid(id, "Use minutes from 0 to 1,440. Use a decimal point for part of a minute.");
+    return invalid(id, (id.startsWith("new") ? "New players" : "Active users") + " must be a whole number of zero or more.");
+  }
+  if (minutes && value > 1440) return invalid(id, "A full day has at most 1,440 minutes per player.");
+  return value;
+}
+function day(i) {
+  const players = read("dau" + i);
+  let minutes = read("minutes" + i);
+  let fresh = read("new" + i);
+  if (present(players) && fresh > players) fresh = invalid("new" + i, "New players cannot exceed active users.");
+  if (players === 0 && minutes > 0) minutes = invalid("minutes" + i, "With no active users, clear minutes or enter zero.");
+  if (players > 0 && minutes === 0) minutes = invalid("minutes" + i, "With active users, enter positive minutes. If rounded to zero, use more precision or leave blank.");
+  // A day with no players has zero total time and no per-player average.
+  const noPlayers = players === 0 && !el("minutes" + i).hasAttribute("aria-invalid");
+  if (players === 0) minutes = null;
+  const total = noPlayers ? 0 : present(players) && present(minutes) ? players * minutes : null;
+  const ccu = present(total) ? total / 1440 : null;
+  const returning = present(players) && present(fresh) ? players - fresh : null;
+  put("total" + i, number(total));
+  put("returning" + i, number(returning));
+  put("ccu" + i, number(ccu));
+  return {players, minutes, total, ccu, fresh, returning};
+}
+function diagnose(a, b, split) {
+  if (!a.players || !b.players) {
+    return ["Verify the day with zero players", "Check reporting coverage, filters and whether players could join. A day with no players has no average minutes per active user."];
+  }
+  const people = b.players / a.players;
+  const time = b.minutes / a.minutes;
+  if (time < 1 && time < people) {
+    return ["Check where playtime fell", "Separate visits per player from minutes per visit. If visits got shorter, compare early exits by device and build. If visits became less frequent, check what drew players back for a second visit."];
+  }
+  if (people < 1) {
+    if (!split) return ["Find the missing players", "Add both new-player counts to see whether first visits or returns fell more. Check another ordinary week before changing gameplay."];
+    const lostNew = a.fresh - b.fresh;
+    const lostReturning = a.returning - b.returning;
+    if (lostNew > lostReturning) return ["Check first visits by source", "Find the source with the largest drop in new players. Compare impressions and starts per impression there to separate lower exposure from fewer starts at the same exposure."];
+    if (lostReturning > lostNew) return ["Check who came back", "Compare the size of earlier groups of new players and how many returned. Check whether an event ended or players had trouble rejoining or loading saves."];
+    return ["Both groups lost the same number", "Look for a change that could affect everyone. Compare availability and join failures by device and build before changing the opening."];
+  }
+  if (people === 1 && time === 1) {
+    if (split && a.fresh !== b.fresh) return ["The player mix shifted", "The same number of players spent the same average time. Compare new and returning players’ minutes separately to see whether those averages hide a change."];
+    return ["The daily averages match", "If peak CCU looked different, compare the same hours on each day. Players can spread the same activity across different times."];
+  }
+  if (people > time) {
+    if (!split) return ["Check who joined", "Add both new-player counts. Compare the larger group’s gain with the timing of promotions or updates, then check whether it lasts on another matching day."];
+    if (b.fresh - a.fresh > b.returning - a.returning) return ["Follow the new players", "Compare entry sources, then check how many first-time players returned after a complete next day. Look again after any promotion ends."];
+    if (b.fresh - a.fresh < b.returning - a.returning) return ["Check repeat visits", "Compare the number of returning players on another similar weekday. Separate event participation from ordinary play."];
+    return ["Both groups grew equally", "Check whether both groups stay above the earlier baseline on another comparable day, especially after any promotion ends."];
+  }
+  return ["Check what added minutes", "Separate more visits per player from longer visits. Check whether players took another voluntary action or spent longer waiting. Compare another similar day."];
+}
+function update() {
+  el("errors").replaceChildren();
+  inputs.forEach(input => input.removeAttribute("aria-invalid"));
+  const a = day(1), b = day(2);
+  const ready = present(a.ccu) && present(b.ccu);
+  const split = present(a.returning) && present(b.returning);
+  const max = Math.max(a.ccu, b.ccu);
+  el("bar1").style.width = (ready && max ? 100 * a.ccu / max : 0) + "%";
+  el("bar2").style.width = (ready && max ? 100 * b.ccu / max : 0) + "%";
+  put("playersDiff", delta(a.players, b.players));
+  put("minutesDiff", delta(a.minutes, b.minutes));
+  for (const key of ["new", "returning"]) el(key + "Row").hidden = !split;
+  put("newDiff", split ? delta(a.fresh, b.fresh) : "");
+  put("returningDiff", split ? delta(a.returning, b.returning) : "");
+  const change = rate(a.total, b.total);
+  put("change", change);
+  let description = "Enter each day’s active users and minutes per active user to compare.";
+  let advice = ["Where did the change happen?", "Compare both days to see what to investigate first. Add new-player counts to separate first visits from returns."];
+  if (ready) {
+    description = difference(a.ccu, b.ccu) + " average CCU · " + difference(a.total, b.total) + " player-minutes";
+    if (!a.ccu) description += ". Percentage change is undefined from zero.";
+    advice = diagnose(a, b, split);
+  } else if (el("errors").children.length) {
+    description = "Check the highlighted figures or leave unknown values blank.";
+  }
+  put("absolute", description);
+  put("focus", advice[0]);
+  put("next", advice[1]);
+  put("status", ready ? "Average CCU " + number(a.ccu) + " to " + number(b.ccu) + ". " + change + ". " + advice[0] : description);
+}
+form.addEventListener("submit", event => event.preventDefault());
+form.addEventListener("input", () => {
+  if (!el("exampleNote").hidden) put("exampleNote", "Edited example · Leave the example to return to your worksheet");
+  update();
+});
+let savedInputs = null;
+el("example").addEventListener("click", () => {
+  if (savedInputs) {
+    inputs.forEach((input, i) => input.value = savedInputs[i]);
+    savedInputs = null;
+    put("example", "Load example");
+    el("clear").hidden = false;
+    el("exampleNote").hidden = true;
+    update();
+    return;
+  }
+  savedInputs = inputs.map(input => input.value);
+  el("clear").hidden = savedInputs.some(value => value);
+  put("example", el("clear").hidden ? "Restore my numbers" : "Exit example");
+  form.reset();
+  el("dau1").value = "12,000";
+  el("dau2").value = "8,400";
+  el("minutes1").value = "15";
+  el("minutes2").value = "17";
+  put("exampleNote", "Example · Two Mondays, one week apart");
+  el("exampleNote").hidden = false;
+  update();
+});
+el("clear").addEventListener("click", () => {
+  if (savedInputs) {
+    el("example").click();
+    el("dau1").focus();
+    return;
+  }
+  form.reset();
+  el("exampleNote").hidden = true;
+  update();
+  el("dau1").focus();
+});
+update();
+</script>
+</body>
+</html>

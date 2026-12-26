@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 1080 532" width="1080" height="532">
+<title id="title">Two hiding games, two different weeks</title>
+<desc id="desc">Average concurrent players by UTC day. Mouse Hide and Seek peaked for the week on December 23 and eased by 25.8 percent in two days. Hide and Block fell from 6214 to 3596.</desc>
+<rect width="1080" height="532" rx="26" fill="#f2f7f5"/><g font-family="Segoe UI,Arial,sans-serif" fill="#102f39">
+<text x="46" y="56" font-weight="700" font-size="33">Two hiding games, two different weeks</text>
+<text x="47" y="91" font-size="21" fill="#43616b">Average concurrent players   ·   19–25 December 2026   ·   UTC</text>
+<path d="M108 412.0H737" stroke="#c5d8d4" stroke-width="1.6"/>
+<text x="86" y="418.0" font-size="20" font-weight="500" fill="#42616b" text-anchor="end">0</text>
+<path d="M108 344.0H737" stroke="#c5d8d4" stroke-width="1.6"/>
+<text x="86" y="350.0" font-size="20" font-weight="500" fill="#42616b" text-anchor="end">10k</text>
+<path d="M108 276.0H737" stroke="#c5d8d4" stroke-width="1.6"/>
+<text x="86" y="282.0" font-size="20" font-weight="500" fill="#42616b" text-anchor="end">20k</text>
+<path d="M108 208.0H737" stroke="#c5d8d4" stroke-width="1.6"/>
+<text x="86" y="214.0" font-size="20" font-weight="500" fill="#42616b" text-anchor="end">30k</text>
+<path d="M108 140.0H737" stroke="#c5d8d4" stroke-width="1.6"/>
+<text x="86" y="146.0" font-size="20" font-weight="500" fill="#42616b" text-anchor="end">40k</text>
+<text x="116" y="448" font-size="20" font-weight="500" fill="#42616b" text-anchor="middle">19</text>
+<text x="217" y="448" font-size="20" font-weight="500" fill="#42616b" text-anchor="middle">20</text>
+<text x="318" y="448" font-size="20" font-weight="500" fill="#42616b" text-anchor="middle">21</text>
+<text x="419" y="448" font-size="20" font-weight="500" fill="#42616b" text-anchor="middle">22</text>
+<text x="520" y="448" font-size="20" font-weight="500" fill="#42616b" text-anchor="middle">23</text>
+<text x="621" y="448" font-size="20" font-weight="500" fill="#42616b" text-anchor="middle">24</text>
+<text x="722" y="448" font-size="20" font-weight="500" fill="#42616b" text-anchor="middle">25</text>
+<polyline points="116,346.41 217,294.17 318,241.48 419,167.95 520,155.46 621,184.68 722,221.63" fill="none" stroke="#007463" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="116" cy="346.41" r="6.5" stroke="#007463" stroke-width="3.5" fill="#fff"/>
+<circle cx="217" cy="294.17" r="6.5" stroke="#007463" stroke-width="3.5" fill="#fff"/>
+<circle cx="318" cy="241.48" r="6.5" stroke="#007463" stroke-width="3.5" fill="#fff"/>
+<circle cx="419" cy="167.95" r="6.5" stroke="#007463" stroke-width="3.5" fill="#fff"/>
+<circle cx="520" cy="155.46" r="6.5" stroke="#007463" stroke-width="3.5" fill="#fff"/>
+<circle cx="621" cy="184.68" r="6.5" stroke="#007463" stroke-width="3.5" fill="#fff"/>
+<circle cx="722" cy="221.63" r="6.5" stroke="#007463" stroke-width="3.5" fill="#fff"/>
+<text x="771" y="217.63400000000001" font-size="25" font-weight="700" fill="#007463" text-anchor="start">Mouse Hide &amp; Seek</text>
+<text x="771" y="248.63400000000001" font-size="23" font-weight="600" fill="#007463" text-anchor="start">27,995</text>
+<text x="520" y="137.45640000000003" font-size="23" font-weight="700" fill="#007463" text-anchor="middle">37,727</text>
+<polyline points="116,369.74 217,371.07 318,375.57 419,376.37 520,379.40 621,383.20 722,387.55" fill="none" stroke="#a84528" stroke-width="5" stroke-linejoin="round" stroke-dasharray="13 8"/>
+<rect x="110" y="363.74" width="12" height="12" fill="#a84528"/>
+<rect x="211" y="365.07" width="12" height="12" fill="#a84528"/>
+<rect x="312" y="369.57" width="12" height="12" fill="#a84528"/>
+<rect x="413" y="370.37" width="12" height="12" fill="#a84528"/>
+<rect x="514" y="373.40" width="12" height="12" fill="#a84528"/>
+<rect x="615" y="377.20" width="12" height="12" fill="#a84528"/>
+<rect x="716" y="381.55" width="12" height="12" fill="#a84528"/>
+<text x="771" y="383.5472" font-size="25" font-weight="700" fill="#a84528" text-anchor="start">Hide &amp; Block</text>
+<text x="771" y="414.5472" font-size="23" font-weight="600" fill="#a84528" text-anchor="start">3,596</text>
+<text x="47" y="503" font-size="19" font-weight="500" fill="#42616b" text-anchor="start">Source   RoCensus   /   Daily means with all 24 hourly rows present</text>
+</g></svg>

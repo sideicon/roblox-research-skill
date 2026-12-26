@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-211a5310a403728473ce61a40d74b178'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Trend checker | Roblox Research</title><style>
+*{box-sizing:border-box}
+:root{--sea:#007561;--blue:#37569e;--ink:#102d35;--muted:#4a6268;--line:#d4e1de}
+body{margin:0;background:#f1f5f3;color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0b3138;color:white;padding:28px 0}
+main,.mast,footer{width:min(1160px,92%);margin:auto}
+.brand,.row,nav,.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.brand{font-weight:700}.brand:before{content:"";width:13px;height:13px;border:5px solid #85ebc2;transform:rotate(12deg);border-radius:5px}
+.brand span{font-weight:450;color:#c1d9d6;padding-left:12px;border-left:1px solid #628186}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-.04em;margin:20px 0 10px}
+h2{font-size:23px;letter-spacing:-.03em;line-height:1.3}h3{font-size:16px}
+header p{color:#d3e6e5}.row{justify-content:space-between}
+a{color:#006b5e;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:#003832;text-decoration-thickness:2px}
+nav a{color:#a6ffde;font-size:14px}nav a:hover{color:white}
+:focus-visible{outline:3px solid #dd9300;outline-offset:2px}
+section,.tile{background:white;border:1px solid var(--line);padding:22px;border-radius:18px;min-width:0}
+section,.tiles{margin-top:18px;scroll-margin-top:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:5px}
+.tile small{font-size:13px;font-weight:650;color:var(--muted)}
+.tile strong{font-size:28px;letter-spacing:-.035em;line-height:1.25}
+.tile:first-child{background:#dff4ec}.tile:nth-child(2){background:#e6eefc}
+section>p,.note,footer,summary{color:var(--muted);font-size:14px}
+section>p{margin-top:7px}.note{font-size:13px;display:block}
+td,.tile,section,footer{overflow-wrap:anywhere}a b{font-weight:650}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:18px}
+.mix h3{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:10px}
+.mix h3 span,.tag{background:#e4f4ee;color:#006151;border-radius:8px;font-size:12px;font-weight:650;padding:4px 9px}
+.mix:nth-child(2) h3 span{background:#e7eefc;color:#344f91}
+.genre{display:grid;grid-template-columns:40% 1fr 22px 56px;align-items:center;gap:8px;min-height:29px;font-size:14px}
+.share{text-align:right;color:var(--muted);font-weight:600;font-size:13px}
+.genre b{text-align:right}.track{background:#eef3f1;border-radius:8px;overflow:hidden}
+.track i{display:block;height:10px;background:var(--sea);border-radius:8px}
+.mix:nth-child(2) .track i{background:var(--blue)}
+.lead{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#eff7f5;font-size:14px}
+.warn{background:#fff1ce;color:#6a4600;padding:11px 14px;border-radius:10px;margin-top:12px;font-size:14px}
+.tools{margin:16px 0 12px;gap:10px}
+input,select{font:inherit;font-size:14px;border:1px solid #b3c8c5;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);max-width:100%}
+input{flex:1 1 240px;min-width:0}
+output{font-size:13px;color:var(--muted);font-weight:600}
+.scroll{max-height:540px;overflow:auto;scrollbar-color:#a1bcb6 #f5f8f7;border-radius:10px;border:1px solid var(--line)}
+table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px}
+.rank,.count,td:first-child:not(.date){white-space:nowrap}
+.print-filter{display:none}
+th{position:sticky;top:0;background:#e9f0ee;color:#3c555a;font-size:13px;z-index:1}
+td{border-top:1px solid #e4ece9}tr:hover>td{background:#f6faf9}
+.rank{width:12%}.count{width:20%;text-align:right}.other{width:18%;text-align:right}.date{width:22%}.links{width:29%}
+td.links a{display:block}td a{text-decoration:none}td a:hover{text-decoration:underline}
+.date .note{margin-top:2px}.empty{padding:14px;color:var(--muted)}
+details{margin-top:14px}summary{font-weight:650;cursor:pointer;color:#00604f}
+details p{margin:10px 0;font-size:14px}
+footer{padding:22px 0 36px}
+@media(max-width:760px){
+.split,.tiles{grid-template-columns:1fr;gap:12px}
+.tile,section{padding:15px}.tiles{gap:8px}.tile{display:grid;grid-template-columns:1fr auto;align-items:center}
+.tile strong{font-size:22px}.tile>div{grid-column:1/-1}.tile small{font-size:14px}
+.genre{font-size:13px}.split{gap:20px}.mix h3{font-size:15px}
+main,.mast,footer{width:94%}
+td,th{padding:9px 5px;font-size:12px}.note{font-size:12px}
+.rank{width:44px}.other{width:60px}.count{width:82px}
+.date{width:24%}.links{width:27%}
+.tools{gap:7px}.tools input{flex-basis:100%}
+}
+@media(max-width:425px){table{min-width:320px}.scroll{max-height:440px}}
+@media print{.scroll{max-height:none;overflow:visible}.tools,nav{display:none}.print-filter{display:block;font-weight:650;margin:9px 0;overflow-wrap:anywhere}header,header p{color:black;background:white}tr{break-inside:avoid}.rank,.count,td:first-child:not(.date){font-size:12px}th{position:static}}
+</style></head>
+<body><header><div class="mast"><div class="brand">Roblox Research<span>Trend checker</span></div>
+<h1>Popularity and momentum</h1><div class="row"><p>Captured 26 Dec 2026 19:22:41 UTC</p>
+<nav><a href="#top-playing-now">Playing now</a><a href="#top-trending">Trending</a><a href="#creators">Creators</a></nav></div>
+</div></header><main>
+<div class="tiles"><div class="tile"><small>Most concurrent players</small><strong>1,163,006</strong><div>Anime Pixel Legends</div></div>
+<div class="tile"><small>In both top 20s</small><strong>3</strong><div>Matched by universe ID</div></div><div class="tile"><small>Creator sample</small><strong>87 uploads</strong><div>11 of 11 feeds read</div></div></div>
+<section><h2>Genre mix in the first 20 positions</h2>
+<p>Bars and counts show the number of games. Percentages show each genre’s share of the concurrent players in that shortlist. Missing counts leave shares unknown.</p>
+<div class="split"><div class="mix"><h3>Top Playing Now<span>20 / 20 valid</span></h3><div class="genre"><span>Simulation</span><div class="track" aria-hidden="true"><i style="width:40.000%"></i></div><b>8</b><span class="share">30.9%</span></div><div class="genre"><span>Roleplay &amp; Avatar Sim</span><div class="track" aria-hidden="true"><i style="width:15.000%"></i></div><b>3</b><span class="share">15.6%</span></div><div class="genre"><span>Survival</span><div class="track" aria-hidden="true"><i style="width:15.000%"></i></div><b>3</b><span class="share">14.1%</span></div><div class="genre"><span>RPG</span><div class="track" aria-hidden="true"><i style="width:10.000%"></i></div><b>2</b><span class="share">30.4%</span></div><div class="genre"><span>Action</span><div class="track" aria-hidden="true"><i style="width:10.000%"></i></div><b>2</b><span class="share">3.5%</span></div><div class="genre"><span>Shooter</span><div class="track" aria-hidden="true"><i style="width:5.000%"></i></div><b>1</b><span class="share">3.5%</span></div><div class="genre"><span>Sports &amp; Racing</span><div class="track" aria-hidden="true"><i style="width:5.000%"></i></div><b>1</b><span class="share">1.9%</span></div></div><div class="mix"><h3>Top Trending<span>20 / 20 valid</span></h3><div class="genre"><span>Simulation</span><div class="track" aria-hidden="true"><i style="width:30.000%"></i></div><b>6</b><span class="share">32.9%</span></div><div class="genre"><span>Survival</span><div class="track" aria-hidden="true"><i style="width:25.000%"></i></div><b>5</b><span class="share">11.4%</span></div><div class="genre"><span>Puzzle</span><div class="track" aria-hidden="true"><i style="width:15.000%"></i></div><b>3</b><span class="share">3.8%</span></div><div class="genre"><span>Party &amp; Casual</span><div class="track" aria-hidden="true"><i style="width:10.000%"></i></div><b>2</b><span class="share">3.2%</span></div><div class="genre"><span>RPG</span><div class="track" aria-hidden="true"><i style="width:5.000%"></i></div><b>1</b><span class="share">40.7%</span></div><div class="genre"><span>Roleplay &amp; Avatar Sim</span><div class="track" aria-hidden="true"><i style="width:5.000%"></i></div><b>1</b><span class="share">4.8%</span></div><div class="genre"><span>Adventure</span><div class="track" aria-hidden="true"><i style="width:5.000%"></i></div><b>1</b><span class="share">2.2%</span></div><div class="genre"><span>Obby &amp; Platformer</span><div class="track" aria-hidden="true"><i style="width:5.000%"></i></div><b>1</b><span class="share">0.9%</span></div></div></div><div class="lead"><b>On both shortlists</b> · <a href="https://www.roblox.com/games/2753915549" target="_blank" rel="noreferrer noopener">[FREE 🎁] Blox Fruits ↗</a>, <a href="https://www.roblox.com/games/16732694052" target="_blank" rel="noreferrer noopener">Fisch🎄[✨MERRYLIGHT] ↗</a>, <a href="https://www.roblox.com/games/86473586185495" target="_blank" rel="noreferrer noopener">Chop a Tree and Grow an Egg [🎄] ↗</a></div></section><section id="top-playing-now"><div class="row"><h2>Top Playing Now</h2><a href="https://www.roblox.com/charts/top-playing-now" target="_blank" rel="noreferrer noopener">Open chart ↗</a></div>
+<p>Top experiences sorted by the number of concurrent users.</p>
+<p class="note">26 Dec 2026 19:22:38 UTC · Results for all devices and locations</p>
+<div data-filter>
+<div class="tools"><input type="search" placeholder="Find a game, genre or place ID" aria-label="Find a game, genre or place ID">
+<select aria-label="Filter Top Playing Now"><option value="">All ranks</option><option value="first">First 20 positions</option><option value="both">Both top 20s</option></select><output aria-live="polite">98 rows</output></div>
+<p class="print-filter"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Top Playing Now">
+<table aria-label="Top Playing Now"><thead><tr><th class="rank">Rank</th><th>Game · Genre · Place</th><th class="count">CCU</th><th class="other">Trending rank</th></tr></thead><tbody><tr data-flags="first "><td>#1</td>
+<td><a href="https://www.roblox.com/games/127888232241302" target="_blank" rel="noreferrer noopener"><b>Anime Pixel Legends</b> ↗</a><span class="note">RPG · 127888232241302</span></td>
+<td class="count"><b>1,163,006</b></td><td class="other">—</td></tr><tr data-flags="first both"><td>#2</td>
+<td><a href="https://www.roblox.com/games/2753915549" target="_blank" rel="noreferrer noopener"><b>[FREE 🎁] Blox Fruits</b> ↗</a><span class="note">RPG · 2753915549</span></td>
+<td class="count"><b>848,777</b></td><td class="other">#1</td></tr><tr data-flags="first "><td>#3</td>
+<td><a href="https://www.roblox.com/games/4924922222" target="_blank" rel="noreferrer noopener"><b>Brookhaven 🎁RP</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 4924922222</span></td>
+<td class="count"><b>533,257</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#4</td>
+<td><a href="https://www.roblox.com/games/107778070777162" target="_blank" rel="noreferrer noopener"><b>Steal An Egg</b> ↗</a><span class="note">Simulation · 107778070777162</span></td>
+<td class="count"><b>520,634</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#5</td>
+<td><a href="https://www.roblox.com/games/142823291" target="_blank" rel="noreferrer noopener"><b>Murder Mystery 2</b> ↗</a><span class="note">Survival · 142823291</span></td>
+<td class="count"><b>453,231</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#6</td>
+<td><a href="https://www.roblox.com/games/920587237" target="_blank" rel="noreferrer noopener"><b>[🎄] Adopt Me!</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 920587237</span></td>
+<td class="count"><b>392,763</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#7</td>
+<td><a href="https://www.roblox.com/games/79546208627805" target="_blank" rel="noreferrer noopener"><b>99 Nights in the Forest 🔦</b> ↗</a><span class="note">Survival · 79546208627805</span></td>
+<td class="count"><b>327,974</b></td><td class="other">—</td></tr><tr data-flags="first both"><td>#8</td>
+<td><a href="https://www.roblox.com/games/16732694052" target="_blank" rel="noreferrer noopener"><b>Fisch🎄[✨MERRYLIGHT]</b> ↗</a><span class="note">Simulation · 16732694052</span></td>
+<td class="count"><b>292,330</b></td><td class="other">#2</td></tr><tr data-flags="first "><td>#9</td>
+<td><a href="https://www.roblox.com/games/109983668079237" target="_blank" rel="noreferrer noopener"><b>Steal a Brainrot</b> ↗</a><span class="note">Simulation · 109983668079237</span></td>
+<td class="count"><b>263,159</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#10</td>
+<td><a href="https://www.roblox.com/games/95082159892680" target="_blank" rel="noreferrer noopener"><b>[X2] +1 Speed Keyboard Escape | Candy &amp; Chocolate</b> ↗</a><span class="note">Simulation · 95082159892680</span></td>
+<td class="count"><b>250,049</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#11</td>
+<td><a href="https://www.roblox.com/games/17625359962" target="_blank" rel="noreferrer noopener"><b>[🎄] RIVALS</b> ↗</a><span class="note">Shooter · 17625359962</span></td>
+<td class="count"><b>232,200</b></td><td class="other">—</td></tr><tr data-flags="first both"><td>#12</td>
+<td><a href="https://www.roblox.com/games/86473586185495" target="_blank" rel="noreferrer noopener"><b>Chop a Tree and Grow an Egg [🎄]</b> ↗</a><span class="note">Simulation · 86473586185495</span></td>
+<td class="count"><b>227,857</b></td><td class="other">#5</td></tr><tr data-flags="first "><td>#13</td>
+<td><a href="https://www.roblox.com/games/1537690962" target="_blank" rel="noreferrer noopener"><b>Bee Swarm Simulator</b> ↗</a><span class="note">Simulation · 1537690962</span></td>
+<td class="count"><b>215,371</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#14</td>
+<td><a href="https://www.roblox.com/games/16116270224" target="_blank" rel="noreferrer noopener"><b>🎁 Dandy&#x27;s World [Christmas]</b> ↗</a><span class="note">Survival · 16116270224</span></td>
+<td class="count"><b>151,254</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#15</td>
+<td><a href="https://www.roblox.com/games/134649509355224" target="_blank" rel="noreferrer noopener"><b>Snipe For Animals</b> ↗</a><span class="note">Simulation · 134649509355224</span></td>
+<td class="count"><b>144,904</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#16</td>
+<td><a href="https://www.roblox.com/games/73956553001240" target="_blank" rel="noreferrer noopener"><b>[XMAS] Volleyball Legends</b> ↗</a><span class="note">Sports &amp; Racing · 73956553001240</span></td>
+<td class="count"><b>127,435</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#17</td>
+<td><a href="https://www.roblox.com/games/101277003916102" target="_blank" rel="noreferrer noopener"><b>Hyper Realistic Ragdoll</b> ↗</a><span class="note">Simulation · 101277003916102</span></td>
+<td class="count"><b>124,993</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#18</td>
+<td><a href="https://www.roblox.com/games/10449761463" target="_blank" rel="noreferrer noopener"><b>The Strongest Battlegrounds</b> ↗</a><span class="note">Action · 10449761463</span></td>
+<td class="count"><b>120,743</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#19</td>
+<td><a href="https://www.roblox.com/games/9391468976" target="_blank" rel="noreferrer noopener"><b>Jujutsu Shenanigans</b> ↗</a><span class="note">Action · 9391468976</span></td>
+<td class="count"><b>111,428</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#20</td>
+<td><a href="https://www.roblox.com/games/88188124447968" target="_blank" rel="noreferrer noopener"><b>[🧸] Roburbia [TODDLER UPDATE]</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 88188124447968</span></td>
+<td class="count"><b>108,016</b></td><td class="other">—</td></tr><tr data-flags=""><td>#21</td>
+<td><a href="https://www.roblox.com/games/15101393044" target="_blank" rel="noreferrer noopener"><b>[SALE &amp; FINAL ADVENT🎁] Dress To Impress</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 15101393044</span></td>
+<td class="count"><b>104,291</b></td><td class="other">—</td></tr><tr data-flags=""><td>#22</td>
+<td><a href="https://www.roblox.com/games/111608858745844" target="_blank" rel="noreferrer noopener"><b>Thrift Off!</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 111608858745844</span></td>
+<td class="count"><b>100,030</b></td><td class="other">#7</td></tr><tr data-flags=""><td>#23</td>
+<td><a href="https://www.roblox.com/games/121864768012064" target="_blank" rel="noreferrer noopener"><b>[🍬UPD] Fish It! 🐟</b> ↗</a><span class="note">Simulation · 121864768012064</span></td>
+<td class="count"><b>95,986</b></td><td class="other">—</td></tr><tr data-flags=""><td>#24</td>
+<td><a href="https://www.roblox.com/games/126884695634066" target="_blank" rel="noreferrer noopener"><b>[⛄] Grow a Garden 🌶️</b> ↗</a><span class="note">Simulation · 126884695634066</span></td>
+<td class="count"><b>92,745</b></td><td class="other">—</td></tr><tr data-flags=""><td>#25</td>
+<td><a href="https://www.roblox.com/games/7041939546" target="_blank" rel="noreferrer noopener"><b>Catalog Avatar Creator</b> ↗</a><span class="note">Shopping · 7041939546</span></td>
+<td class="count"><b>85,442</b></td><td class="other">—</td></tr><tr data-flags=""><td>#26</td>
+<td><a href="https://www.roblox.com/games/13775256536" target="_blank" rel="noreferrer noopener"><b>[⏪REWIND] Toilet Tower Defense</b> ↗</a><span class="note">Strategy · 13775256536</span></td>
+<td class="count"><b>83,513</b></td><td class="other">—</td></tr><tr data-flags=""><td>#27</td>
+<td><a href="https://www.roblox.com/games/135856908115931" target="_blank" rel="noreferrer noopener"><b>❄️[DUELS] Murderers VS Sheriffs</b> ↗</a><span class="note">Action · 135856908115931</span></td>
+<td class="count"><b>83,429</b></td><td class="other">—</td></tr><tr data-flags=""><td>#28</td>
+<td><a href="https://www.roblox.com/games/115862955981341" target="_blank" rel="noreferrer noopener"><b>🎁Road to Area 51</b> ↗</a><span class="note">Adventure · 115862955981341</span></td>
+<td class="count"><b>81,837</b></td><td class="other">—</td></tr><tr data-flags=""><td>#29</td>
+<td><a href="https://www.roblox.com/games/133151378618377" target="_blank" rel="noreferrer noopener"><b>[🍀X2] Steal an Anime Pack</b> ↗</a><span class="note">Simulation · 133151378618377</span></td>
+<td class="count"><b>80,511</b></td><td class="other">#55</td></tr><tr data-flags=""><td>#30</td>
+<td><a href="https://www.roblox.com/games/18687417158" target="_blank" rel="noreferrer noopener"><b>[👁️STALKER] Forsaken</b> ↗</a><span class="note">Survival · 18687417158</span></td>
+<td class="count"><b>80,380</b></td><td class="other">—</td></tr><tr data-flags=""><td>#31</td>
+<td><a href="https://www.roblox.com/games/8737899170" target="_blank" rel="noreferrer noopener"><b>🎄 [SPOOKMAS] Pet Simulator 99! 🛷</b> ↗</a><span class="note">Simulation · 8737899170</span></td>
+<td class="count"><b>79,031</b></td><td class="other">—</td></tr><tr data-flags=""><td>#32</td>
+<td><a href="https://www.roblox.com/games/127962920034579" target="_blank" rel="noreferrer noopener"><b>THE BLEAK</b> ↗</a><span class="note">Survival · 127962920034579</span></td>
+<td class="count"><b>74,091</b></td><td class="other">#4</td></tr><tr data-flags=""><td>#33</td>
+<td><a href="https://www.roblox.com/games/73547227876007" target="_blank" rel="noreferrer noopener"><b>[WEAPONS] Half Punch</b> ↗</a><span class="note">Action · 73547227876007</span></td>
+<td class="count"><b>72,648</b></td><td class="other">—</td></tr><tr data-flags=""><td>#34</td>
+<td><a href="https://www.roblox.com/games/128516664027669" target="_blank" rel="noreferrer noopener"><b>Throw An Egg Into Space</b> ↗</a><span class="note">Simulation · 128516664027669</span></td>
+<td class="count"><b>68,837</b></td><td class="other">—</td></tr><tr data-flags=""><td>#35</td>
+<td><a href="https://www.roblox.com/games/93978595733734" target="_blank" rel="noreferrer noopener"><b>[🎁 CHRISTMAS] Violence District</b> ↗</a><span class="note">Survival · 93978595733734</span></td>
+<td class="count"><b>67,252</b></td><td class="other">—</td></tr><tr data-flags=""><td>#36</td>
+<td><a href="https://www.roblox.com/games/8304191830" target="_blank" rel="noreferrer noopener"><b>[⏰UPDATE📖] Anime Adventures</b> ↗</a><span class="note">Strategy · 8304191830</span></td>
+<td class="count"><b>66,717</b></td><td class="other">—</td></tr><tr data-flags=""><td>#37</td>
+<td><a href="https://www.roblox.com/games/9872472334" target="_blank" rel="noreferrer noopener"><b>[🎅GAMEPASS RETURN]🎄Evade🎁</b> ↗</a><span class="note">Survival · 9872472334</span></td>
+<td class="count"><b>62,845</b></td><td class="other">—</td></tr><tr data-flags=""><td>#38</td>
+<td><a href="https://www.roblox.com/games/8481844229" target="_blank" rel="noreferrer noopener"><b>Berry Avenue 🏠 RP</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 8481844229</span></td>
+<td class="count"><b>61,557</b></td><td class="other">—</td></tr><tr data-flags=""><td>#39</td>
+<td><a href="https://www.roblox.com/games/123104944483519" target="_blank" rel="noreferrer noopener"><b>DON&#x27;T TRUST YOUR FRIENDS [SKINWALKER]</b> ↗</a><span class="note">Survival · 123104944483519</span></td>
+<td class="count"><b>56,996</b></td><td class="other">#8</td></tr><tr data-flags=""><td>#40</td>
+<td><a href="https://www.roblox.com/games/115294138309655" target="_blank" rel="noreferrer noopener"><b>GOOF [HORROR]</b> ↗</a><span class="note">Survival · 115294138309655</span></td>
+<td class="count"><b>54,868</b></td><td class="other">#3</td></tr><tr data-flags=""><td>#41</td>
+<td><a href="https://www.roblox.com/games/13967668166" target="_blank" rel="noreferrer noopener"><b>LifeTogether 🏠 RP</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 13967668166</span></td>
+<td class="count"><b>52,520</b></td><td class="other">—</td></tr><tr data-flags=""><td>#42</td>
+<td><a href="https://www.roblox.com/games/80681221431821" target="_blank" rel="noreferrer noopener"><b>[CHRISTMAS!] Practical Basketball</b> ↗</a><span class="note">Sports &amp; Racing · 80681221431821</span></td>
+<td class="count"><b>51,404</b></td><td class="other">—</td></tr><tr data-flags=""><td>#43</td>
+<td><a href="https://www.roblox.com/games/18668065416" target="_blank" rel="noreferrer noopener"><b>[Yukimiya] Blue Lock: Rivals</b> ↗</a><span class="note">Sports &amp; Racing · 18668065416</span></td>
+<td class="count"><b>51,270</b></td><td class="other">—</td></tr><tr data-flags=""><td>#44</td>
+<td><a href="https://www.roblox.com/games/106931373443671" target="_blank" rel="noreferrer noopener"><b>[❄️] Ragdoll Soccer</b> ↗</a><span class="note">Sports &amp; Racing · 106931373443671</span></td>
+<td class="count"><b>48,438</b></td><td class="other">—</td></tr><tr data-flags=""><td>#45</td>
+<td><a href="https://www.roblox.com/games/117141287453995" target="_blank" rel="noreferrer noopener"><b>[❄️] Crash Down a Hill ⛰️</b> ↗</a><span class="note">Simulation · 117141287453995</span></td>
+<td class="count"><b>47,521</b></td><td class="other">#9</td></tr><tr data-flags=""><td>#46</td>
+<td><a href="https://www.roblox.com/games/109520242064017" target="_blank" rel="noreferrer noopener"><b>💰 Sneaky Thief [🎁]</b> ↗</a><span class="note">Simulation · 109520242064017</span></td>
+<td class="count"><b>46,726</b></td><td class="other">#16</td></tr><tr data-flags=""><td>#47</td>
+<td><a href="https://www.roblox.com/games/78203199643918" target="_blank" rel="noreferrer noopener"><b>untitled monkey game</b> ↗</a><span class="note">Survival · 78203199643918</span></td>
+<td class="count"><b>45,679</b></td><td class="other">—</td></tr><tr data-flags=""><td>#48</td>
+<td><a href="https://www.roblox.com/games/101258063161533" target="_blank" rel="noreferrer noopener"><b>THATS NOT AUNTIE</b> ↗</a><span class="note">Adventure · 101258063161533</span></td>
+<td class="count"><b>45,579</b></td><td class="other">#15</td></tr><tr data-flags=""><td>#49</td>
+<td><a href="https://www.roblox.com/games/125668991074299" target="_blank" rel="noreferrer noopener"><b>[UPD! 🚀] Build an AI</b> ↗</a><span class="note">Simulation · 125668991074299</span></td>
+<td class="count"><b>45,494</b></td><td class="other">—</td></tr><tr data-flags=""><td>#50</td>
+<td><a href="https://www.roblox.com/games/6961824067" target="_blank" rel="noreferrer noopener"><b>Fling Things and People</b> ↗</a><span class="note">Simulation · 6961824067</span></td>
+<td class="count"><b>45,212</b></td><td class="other">—</td></tr><tr data-flags=""><td>#51</td>
+<td><a href="https://www.roblox.com/games/893973440" target="_blank" rel="noreferrer noopener"><b>☃️Flee the Facility🍭</b> ↗</a><span class="note">Survival · 893973440</span></td>
+<td class="count"><b>44,935</b></td><td class="other">—</td></tr><tr data-flags=""><td>#52</td>
+<td><a href="https://www.roblox.com/games/94916318916766" target="_blank" rel="noreferrer noopener"><b>Mouse Hide &amp; Seek</b> ↗</a><span class="note">Party &amp; Casual · 94916318916766</span></td>
+<td class="count"><b>44,804</b></td><td class="other">#6</td></tr><tr data-flags=""><td>#53</td>
+<td><a href="https://www.roblox.com/games/128828638194450" target="_blank" rel="noreferrer noopener"><b>[SBR] STAND OUT</b> ↗</a><span class="note">RPG · 128828638194450</span></td>
+<td class="count"><b>44,695</b></td><td class="other">—</td></tr><tr data-flags=""><td>#54</td>
+<td><a href="https://www.roblox.com/games/123731982401408" target="_blank" rel="noreferrer noopener"><b>🎄Half Ragdoll</b> ↗</a><span class="note">Action · 123731982401408</span></td>
+<td class="count"><b>42,460</b></td><td class="other">#22</td></tr><tr data-flags=""><td>#55</td>
+<td><a href="https://www.roblox.com/games/15532962292" target="_blank" rel="noreferrer noopener"><b>Sol&#x27;s RNG x Ado [ XMAS UPDATE🎄]</b> ↗</a><span class="note">Simulation · 15532962292</span></td>
+<td class="count"><b>41,604</b></td><td class="other">—</td></tr><tr data-flags=""><td>#56</td>
+<td><a href="https://www.roblox.com/games/78884249003161" target="_blank" rel="noreferrer noopener"><b>[🎄XMAS] Voxel Wars</b> ↗</a><span class="note">Shooter · 78884249003161</span></td>
+<td class="count"><b>40,684</b></td><td class="other">—</td></tr><tr data-flags=""><td>#57</td>
+<td><a href="https://www.roblox.com/games/3351674303" target="_blank" rel="noreferrer noopener"><b>Driving Empire [🎁WINTERFEST EVENT🎄]</b> ↗</a><span class="note">Simulation · 3351674303</span></td>
+<td class="count"><b>37,085</b></td><td class="other">—</td></tr><tr data-flags=""><td>#58</td>
+<td><a href="https://www.roblox.com/games/80959592833753" target="_blank" rel="noreferrer noopener"><b>[🔴 LIVE] 🧈 Stack A Butter Squishy [ASMR]</b> ↗</a><span class="note">Simulation · 80959592833753</span></td>
+<td class="count"><b>37,054</b></td><td class="other">—</td></tr><tr data-flags=""><td>#59</td>
+<td><a href="https://www.roblox.com/games/116495829188952" target="_blank" rel="noreferrer noopener"><b>[❄️] Dead Rails</b> ↗</a><span class="note">Adventure · 116495829188952</span></td>
+<td class="count"><b>36,595</b></td><td class="other">—</td></tr><tr data-flags=""><td>#60</td>
+<td><a href="https://www.roblox.com/games/92528719214375" target="_blank" rel="noreferrer noopener"><b>[BIG UPD] Ragdoll Prison</b> ↗</a><span class="note">Simulation · 92528719214375</span></td>
+<td class="count"><b>36,400</b></td><td class="other">#17</td></tr><tr data-flags=""><td>#61</td>
+<td><a href="https://www.roblox.com/games/134117451433332" target="_blank" rel="noreferrer noopener"><b>13 Days to Escape</b> ↗</a><span class="note">Survival · 134117451433332</span></td>
+<td class="count"><b>36,383</b></td><td class="other">—</td></tr><tr data-flags=""><td>#62</td>
+<td><a href="https://www.roblox.com/games/107535308163741" target="_blank" rel="noreferrer noopener"><b>[2X🎄] Huss Valley</b> ↗</a><span class="note">Action · 107535308163741</span></td>
+<td class="count"><b>36,045</b></td><td class="other">—</td></tr><tr data-flags=""><td>#63</td>
+<td><a href="https://www.roblox.com/games/81688312343760" target="_blank" rel="noreferrer noopener"><b>MOUSE [CHAPTERS 1 &amp; 2]</b> ↗</a><span class="note">Puzzle · 81688312343760</span></td>
+<td class="count"><b>35,534</b></td><td class="other">#14</td></tr><tr data-flags=""><td>#64</td>
+<td><a href="https://www.roblox.com/games/126987974021910" target="_blank" rel="noreferrer noopener"><b>[🎄] Illegal Soccer</b> ↗</a><span class="note">Sports &amp; Racing · 126987974021910</span></td>
+<td class="count"><b>34,856</b></td><td class="other">—</td></tr><tr data-flags=""><td>#65</td>
+<td><a href="https://www.roblox.com/games/126076748899817" target="_blank" rel="noreferrer noopener"><b>[🎄] Superhero Sim</b> ↗</a><span class="note">Simulation · 126076748899817</span></td>
+<td class="count"><b>34,621</b></td><td class="other">#11</td></tr><tr data-flags=""><td>#66</td>
+<td><a href="https://www.roblox.com/games/113450637321433" target="_blank" rel="noreferrer noopener"><b>Build a Bakery 🥐</b> ↗</a><span class="note">Simulation · 113450637321433</span></td>
+<td class="count"><b>34,473</b></td><td class="other">—</td></tr><tr data-flags=""><td>#67</td>
+<td><a href="https://www.roblox.com/games/99890824883215" target="_blank" rel="noreferrer noopener"><b>Patrol Sim</b> ↗</a><span class="note">Simulation · 99890824883215</span></td>
+<td class="count"><b>34,348</b></td><td class="other">—</td></tr><tr data-flags=""><td>#68</td>
+<td><a href="https://www.roblox.com/games/4623386862" target="_blank" rel="noreferrer noopener"><b>Piggy [SEASON PART II &amp; 2XP]</b> ↗</a><span class="note">Survival · 4623386862</span></td>
+<td class="count"><b>33,772</b></td><td class="other">—</td></tr><tr data-flags=""><td>#69</td>
+<td><a href="https://www.roblox.com/games/3260590327" target="_blank" rel="noreferrer noopener"><b>Tower Defense Simulator</b> ↗</a><span class="note">Strategy · 3260590327</span></td>
+<td class="count"><b>32,571</b></td><td class="other">—</td></tr><tr data-flags=""><td>#70</td>
+<td><a href="https://www.roblox.com/games/135410206508285" target="_blank" rel="noreferrer noopener"><b>[🎁] The Last Train [Anomaly]</b> ↗</a><span class="note">Survival · 135410206508285</span></td>
+<td class="count"><b>32,493</b></td><td class="other">#12</td></tr><tr data-flags=""><td>#71</td>
+<td><a href="https://www.roblox.com/games/11942767512" target="_blank" rel="noreferrer noopener"><b>obby but you shrink every stage</b> ↗</a><span class="note">Obby &amp; Platformer · 11942767512</span></td>
+<td class="count"><b>32,241</b></td><td class="other">—</td></tr><tr data-flags=""><td>#72</td>
+<td><a href="https://www.roblox.com/games/134359460940511" target="_blank" rel="noreferrer noopener"><b>[CHRISTMAS🎄] Shinobi Origins</b> ↗</a><span class="note">RPG · 134359460940511</span></td>
+<td class="count"><b>31,328</b></td><td class="other">#66</td></tr><tr data-flags=""><td>#73</td>
+<td><a href="https://www.roblox.com/games/13379208636" target="_blank" rel="noreferrer noopener"><b>❄️ Attack on Titan Revolution ❄️</b> ↗</a><span class="note">RPG · 13379208636</span></td>
+<td class="count"><b>29,957</b></td><td class="other">—</td></tr><tr data-flags=""><td>#74</td>
+<td><a href="https://www.roblox.com/games/5233782396" target="_blank" rel="noreferrer noopener"><b>🎁 Creatures of Sonaria 🎄 Survive Kaiju Animals</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 5233782396</span></td>
+<td class="count"><b>29,414</b></td><td class="other">—</td></tr><tr data-flags=""><td>#75</td>
+<td><a href="https://www.roblox.com/games/126585979330205" target="_blank" rel="noreferrer noopener"><b>[🎄XMAS] Hideout</b> ↗</a><span class="note">Adventure · 126585979330205</span></td>
+<td class="count"><b>29,273</b></td><td class="other">—</td></tr><tr data-flags=""><td>#76</td>
+<td><a href="https://www.roblox.com/games/107573139811370" target="_blank" rel="noreferrer noopener"><b>[❄️CHRISTMAS🎁] Anime Crusaders X</b> ↗</a><span class="note">Strategy · 107573139811370</span></td>
+<td class="count"><b>29,145</b></td><td class="other">—</td></tr><tr data-flags=""><td>#77</td>
+<td><a href="https://www.roblox.com/games/129481103505596" target="_blank" rel="noreferrer noopener"><b>คนใต้เนทีฟ - Native Southerner</b> ↗</a><span class="note">Simulation · 129481103505596</span></td>
+<td class="count"><b>28,956</b></td><td class="other">—</td></tr><tr data-flags=""><td>#78</td>
+<td><a href="https://www.roblox.com/games/6872265039" target="_blank" rel="noreferrer noopener"><b>[☃️S18] BedWars</b> ↗</a><span class="note">Action · 6872265039</span></td>
+<td class="count"><b>27,870</b></td><td class="other">—</td></tr><tr data-flags=""><td>#79</td>
+<td><a href="https://www.roblox.com/games/132831063119847" target="_blank" rel="noreferrer noopener"><b>[📸PICTURE DAY] Be a teacher!</b> ↗</a><span class="note">Simulation · 132831063119847</span></td>
+<td class="count"><b>27,649</b></td><td class="other">#21</td></tr><tr data-flags=""><td>#80</td>
+<td><a href="https://www.roblox.com/games/93424865142343" target="_blank" rel="noreferrer noopener"><b>Last Warzone</b> ↗</a><span class="note">Shooter · 93424865142343</span></td>
+<td class="count"><b>27,206</b></td><td class="other">—</td></tr><tr data-flags=""><td>#81</td>
+<td><a href="https://www.roblox.com/games/83267598392288" target="_blank" rel="noreferrer noopener"><b>❄️ Horror One Block [GUNS]</b> ↗</a><span class="note">Survival · 83267598392288</span></td>
+<td class="count"><b>27,180</b></td><td class="other">—</td></tr><tr data-flags=""><td>#82</td>
+<td><a href="https://www.roblox.com/games/97517793711454" target="_blank" rel="noreferrer noopener"><b>[👻] Reverse Tower Defense</b> ↗</a><span class="note">Strategy · 97517793711454</span></td>
+<td class="count"><b>26,948</b></td><td class="other">—</td></tr><tr data-flags=""><td>#83</td>
+<td><a href="https://www.roblox.com/games/100439867534934" target="_blank" rel="noreferrer noopener"><b>Siren: INVASION</b> ↗</a><span class="note">Action · 100439867534934</span></td>
+<td class="count"><b>26,836</b></td><td class="other">#23</td></tr><tr data-flags=""><td>#84</td>
+<td><a href="https://www.roblox.com/games/1962086868" target="_blank" rel="noreferrer noopener"><b>Tower of Hell</b> ↗</a><span class="note">Obby &amp; Platformer · 1962086868</span></td>
+<td class="count"><b>26,467</b></td><td class="other">—</td></tr><tr data-flags=""><td>#85</td>
+<td><a href="https://www.roblox.com/games/122485613019196" target="_blank" rel="noreferrer noopener"><b>Dubai 🏡 RP [ADOPT A BABY! 👶]</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 122485613019196</span></td>
+<td class="count"><b>25,949</b></td><td class="other">—</td></tr><tr data-flags=""><td>#86</td>
+<td><a href="https://www.roblox.com/games/110419815124197" target="_blank" rel="noreferrer noopener"><b>[UPD✂️] Cut To Fit</b> ↗</a><span class="note">Puzzle · 110419815124197</span></td>
+<td class="count"><b>25,766</b></td><td class="other">#10</td></tr><tr data-flags=""><td>#87</td>
+<td><a href="https://www.roblox.com/games/98809730960814" target="_blank" rel="noreferrer noopener"><b>[UPD] Bed Battles 🛏️</b> ↗</a><span class="note">Action · 98809730960814</span></td>
+<td class="count"><b>25,366</b></td><td class="other">#26</td></tr><tr data-flags=""><td>#88</td>
+<td><a href="https://www.roblox.com/games/84695591591923" target="_blank" rel="noreferrer noopener"><b>Drive An Uber [🎁]</b> ↗</a><span class="note">Simulation · 84695591591923</span></td>
+<td class="count"><b>25,227</b></td><td class="other">#42</td></tr><tr data-flags=""><td>#89</td>
+<td><a href="https://www.roblox.com/games/107890611652175" target="_blank" rel="noreferrer noopener"><b>[🎄 CHRISTMAS] Raise a Baby 🍼 Family RP</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 107890611652175</span></td>
+<td class="count"><b>25,044</b></td><td class="other">—</td></tr><tr data-flags=""><td>#90</td>
+<td><a href="https://www.roblox.com/games/7554888362" target="_blank" rel="noreferrer noopener"><b>[🎅] Squid Game X</b> ↗</a><span class="note">Party &amp; Casual · 7554888362</span></td>
+<td class="count"><b>24,601</b></td><td class="other">—</td></tr><tr data-flags=""><td>#91</td>
+<td><a href="https://www.roblox.com/games/105806886567421" target="_blank" rel="noreferrer noopener"><b>Clean a Pool!💦</b> ↗</a><span class="note">Simulation · 105806886567421</span></td>
+<td class="count"><b>24,601</b></td><td class="other">—</td></tr><tr data-flags=""><td>#92</td>
+<td><a href="https://www.roblox.com/games/133062995422672" target="_blank" rel="noreferrer noopener"><b>Truck Driver</b> ↗</a><span class="note">Simulation · 133062995422672</span></td>
+<td class="count"><b>24,174</b></td><td class="other">#25</td></tr><tr data-flags=""><td>#93</td>
+<td><a href="https://www.roblox.com/games/75387700043737" target="_blank" rel="noreferrer noopener"><b>🛍️ My Avatar!</b> ↗</a><span class="note">Shopping · 75387700043737</span></td>
+<td class="count"><b>24,105</b></td><td class="other">—</td></tr><tr data-flags=""><td>#94</td>
+<td><a href="https://www.roblox.com/games/79136950459012" target="_blank" rel="noreferrer noopener"><b>Voxel Building Sandbox 🔨</b> ↗</a><span class="note">Simulation · 79136950459012</span></td>
+<td class="count"><b>23,958</b></td><td class="other">#24</td></tr><tr data-flags=""><td>#95</td>
+<td><a href="https://www.roblox.com/games/107048881548426" target="_blank" rel="noreferrer noopener"><b>100% MURDERER</b> ↗</a><span class="note">Survival · 107048881548426</span></td>
+<td class="count"><b>23,725</b></td><td class="other">—</td></tr><tr data-flags=""><td>#96</td>
+<td><a href="https://www.roblox.com/games/139630962641651" target="_blank" rel="noreferrer noopener"><b>💧Water Minigames!</b> ↗</a><span class="note">Party &amp; Casual · 139630962641651</span></td>
+<td class="count"><b>22,596</b></td><td class="other">#13</td></tr><tr data-flags=""><td>#97</td>
+<td><a href="https://www.roblox.com/games/90568084448279" target="_blank" rel="noreferrer noopener"><b>[FPS] One Tap</b> ↗</a><span class="note">Shooter · 90568084448279</span></td>
+<td class="count"><b>22,448</b></td><td class="other">—</td></tr><tr data-flags=""><td>#98</td>
+<td><a href="https://www.roblox.com/games/74188431054457" target="_blank" rel="noreferrer noopener"><b>Mukbang Game [XMAS]🎁🎄!</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 74188431054457</span></td>
+<td class="count"><b>22,228</b></td><td class="other">—</td></tr></tbody></table>
+<div class="empty" hidden>No matches. Try another term or clear the filter.</div></div></div></section><section id="top-trending"><div class="row"><h2>Top Trending</h2><a href="https://www.roblox.com/charts/top-trending" target="_blank" rel="noreferrer noopener">Open chart ↗</a></div>
+<p>Top experiences with the largest relative increase in daily active users over the past week.</p>
+<p class="note">26 Dec 2026 19:22:39 UTC · device=all,age=all,country=all</p>
+<div data-filter>
+<div class="tools"><input type="search" placeholder="Find a game, genre or place ID" aria-label="Find a game, genre or place ID">
+<select aria-label="Filter Top Trending"><option value="">All ranks</option><option value="first">First 20 positions</option><option value="both">Both top 20s</option></select><output aria-live="polite">100 rows</output></div>
+<p class="print-filter"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Top Trending">
+<table aria-label="Top Trending"><thead><tr><th class="rank">Rank</th><th>Game · Genre · Place</th><th class="count">CCU</th><th class="other">CCU rank</th></tr></thead><tbody><tr data-flags="first both"><td>#1</td>
+<td><a href="https://www.roblox.com/games/2753915549" target="_blank" rel="noreferrer noopener"><b>[FREE 🎁] Blox Fruits</b> ↗</a><span class="note">RPG · 2753915549</span></td>
+<td class="count"><b>848,777</b></td><td class="other">#2</td></tr><tr data-flags="first both"><td>#2</td>
+<td><a href="https://www.roblox.com/games/16732694052" target="_blank" rel="noreferrer noopener"><b>Fisch🎄[✨MERRYLIGHT]</b> ↗</a><span class="note">Simulation · 16732694052</span></td>
+<td class="count"><b>292,330</b></td><td class="other">#8</td></tr><tr data-flags="first "><td>#3</td>
+<td><a href="https://www.roblox.com/games/115294138309655" target="_blank" rel="noreferrer noopener"><b>GOOF [HORROR]</b> ↗</a><span class="note">Survival · 115294138309655</span></td>
+<td class="count"><b>54,500</b></td><td class="other">#40</td></tr><tr data-flags="first "><td>#4</td>
+<td><a href="https://www.roblox.com/games/127962920034579" target="_blank" rel="noreferrer noopener"><b>THE BLEAK</b> ↗</a><span class="note">Survival · 127962920034579</span></td>
+<td class="count"><b>74,091</b></td><td class="other">#32</td></tr><tr data-flags="first both"><td>#5</td>
+<td><a href="https://www.roblox.com/games/86473586185495" target="_blank" rel="noreferrer noopener"><b>Chop a Tree and Grow an Egg [🎄]</b> ↗</a><span class="note">Simulation · 86473586185495</span></td>
+<td class="count"><b>228,091</b></td><td class="other">#12</td></tr><tr data-flags="first "><td>#6</td>
+<td><a href="https://www.roblox.com/games/94916318916766" target="_blank" rel="noreferrer noopener"><b>Mouse Hide &amp; Seek</b> ↗</a><span class="note">Party &amp; Casual · 94916318916766</span></td>
+<td class="count"><b>44,804</b></td><td class="other">#52</td></tr><tr data-flags="first "><td>#7</td>
+<td><a href="https://www.roblox.com/games/111608858745844" target="_blank" rel="noreferrer noopener"><b>Thrift Off!</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 111608858745844</span></td>
+<td class="count"><b>99,495</b></td><td class="other">#22</td></tr><tr data-flags="first "><td>#8</td>
+<td><a href="https://www.roblox.com/games/123104944483519" target="_blank" rel="noreferrer noopener"><b>DON&#x27;T TRUST YOUR FRIENDS [SKINWALKER]</b> ↗</a><span class="note">Survival · 123104944483519</span></td>
+<td class="count"><b>56,996</b></td><td class="other">#39</td></tr><tr data-flags="first "><td>#9</td>
+<td><a href="https://www.roblox.com/games/117141287453995" target="_blank" rel="noreferrer noopener"><b>[❄️] Crash Down a Hill ⛰️</b> ↗</a><span class="note">Simulation · 117141287453995</span></td>
+<td class="count"><b>47,521</b></td><td class="other">#45</td></tr><tr data-flags="first "><td>#10</td>
+<td><a href="https://www.roblox.com/games/110419815124197" target="_blank" rel="noreferrer noopener"><b>[UPD✂️] Cut To Fit</b> ↗</a><span class="note">Puzzle · 110419815124197</span></td>
+<td class="count"><b>25,766</b></td><td class="other">#86</td></tr><tr data-flags="first "><td>#11</td>
+<td><a href="https://www.roblox.com/games/126076748899817" target="_blank" rel="noreferrer noopener"><b>[🎄] Superhero Sim</b> ↗</a><span class="note">Simulation · 126076748899817</span></td>
+<td class="count"><b>34,620</b></td><td class="other">#65</td></tr><tr data-flags="first "><td>#12</td>
+<td><a href="https://www.roblox.com/games/135410206508285" target="_blank" rel="noreferrer noopener"><b>[🎁] The Last Train [Anomaly]</b> ↗</a><span class="note">Survival · 135410206508285</span></td>
+<td class="count"><b>32,493</b></td><td class="other">#70</td></tr><tr data-flags="first "><td>#13</td>
+<td><a href="https://www.roblox.com/games/139630962641651" target="_blank" rel="noreferrer noopener"><b>💧Water Minigames!</b> ↗</a><span class="note">Party &amp; Casual · 139630962641651</span></td>
+<td class="count"><b>22,596</b></td><td class="other">#96</td></tr><tr data-flags="first "><td>#14</td>
+<td><a href="https://www.roblox.com/games/81688312343760" target="_blank" rel="noreferrer noopener"><b>MOUSE [CHAPTERS 1 &amp; 2]</b> ↗</a><span class="note">Puzzle · 81688312343760</span></td>
+<td class="count"><b>35,534</b></td><td class="other">#63</td></tr><tr data-flags="first "><td>#15</td>
+<td><a href="https://www.roblox.com/games/101258063161533" target="_blank" rel="noreferrer noopener"><b>THATS NOT AUNTIE</b> ↗</a><span class="note">Adventure · 101258063161533</span></td>
+<td class="count"><b>45,579</b></td><td class="other">#48</td></tr><tr data-flags="first "><td>#16</td>
+<td><a href="https://www.roblox.com/games/109520242064017" target="_blank" rel="noreferrer noopener"><b>💰 Sneaky Thief [🎁]</b> ↗</a><span class="note">Simulation · 109520242064017</span></td>
+<td class="count"><b>46,783</b></td><td class="other">#46</td></tr><tr data-flags="first "><td>#17</td>
+<td><a href="https://www.roblox.com/games/92528719214375" target="_blank" rel="noreferrer noopener"><b>[BIG UPD] Ragdoll Prison</b> ↗</a><span class="note">Simulation · 92528719214375</span></td>
+<td class="count"><b>36,457</b></td><td class="other">#60</td></tr><tr data-flags="first "><td>#18</td>
+<td><a href="https://www.roblox.com/games/122758666247525" target="_blank" rel="noreferrer noopener"><b>HANG OR FALL</b> ↗</a><span class="note">Obby &amp; Platformer · 122758666247525</span></td>
+<td class="count"><b>19,269</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#19</td>
+<td><a href="https://www.roblox.com/games/98998688231924" target="_blank" rel="noreferrer noopener"><b>One Line</b> ↗</a><span class="note">Puzzle · 98998688231924</span></td>
+<td class="count"><b>18,260</b></td><td class="other">—</td></tr><tr data-flags="first "><td>#20</td>
+<td><a href="https://www.roblox.com/games/71589465531690" target="_blank" rel="noreferrer noopener"><b>Santa Doesn&#x27;t Knock [HORROR]</b> ↗</a><span class="note">Survival · 71589465531690</span></td>
+<td class="count"><b>19,027</b></td><td class="other">—</td></tr><tr data-flags=""><td>#21</td>
+<td><a href="https://www.roblox.com/games/132831063119847" target="_blank" rel="noreferrer noopener"><b>[📸PICTURE DAY] Be a teacher!</b> ↗</a><span class="note">Simulation · 132831063119847</span></td>
+<td class="count"><b>27,649</b></td><td class="other">#79</td></tr><tr data-flags=""><td>#22</td>
+<td><a href="https://www.roblox.com/games/123731982401408" target="_blank" rel="noreferrer noopener"><b>🎄Half Ragdoll</b> ↗</a><span class="note">Action · 123731982401408</span></td>
+<td class="count"><b>42,274</b></td><td class="other">#54</td></tr><tr data-flags=""><td>#23</td>
+<td><a href="https://www.roblox.com/games/100439867534934" target="_blank" rel="noreferrer noopener"><b>Siren: INVASION</b> ↗</a><span class="note">Action · 100439867534934</span></td>
+<td class="count"><b>26,961</b></td><td class="other">#83</td></tr><tr data-flags=""><td>#24</td>
+<td><a href="https://www.roblox.com/games/79136950459012" target="_blank" rel="noreferrer noopener"><b>Voxel Building Sandbox 🔨</b> ↗</a><span class="note">Simulation · 79136950459012</span></td>
+<td class="count"><b>23,959</b></td><td class="other">#94</td></tr><tr data-flags=""><td>#25</td>
+<td><a href="https://www.roblox.com/games/133062995422672" target="_blank" rel="noreferrer noopener"><b>Truck Driver</b> ↗</a><span class="note">Simulation · 133062995422672</span></td>
+<td class="count"><b>24,174</b></td><td class="other">#92</td></tr><tr data-flags=""><td>#26</td>
+<td><a href="https://www.roblox.com/games/98809730960814" target="_blank" rel="noreferrer noopener"><b>[UPD] Bed Battles 🛏️</b> ↗</a><span class="note">Action · 98809730960814</span></td>
+<td class="count"><b>25,366</b></td><td class="other">#87</td></tr><tr data-flags=""><td>#27</td>
+<td><a href="https://www.roblox.com/games/91379343125946" target="_blank" rel="noreferrer noopener"><b>+1 Animal Rampage</b> ↗</a><span class="note">Simulation · 91379343125946</span></td>
+<td class="count"><b>19,756</b></td><td class="other">—</td></tr><tr data-flags=""><td>#28</td>
+<td><a href="https://www.roblox.com/games/82741672823049" target="_blank" rel="noreferrer noopener"><b>They remember you</b> ↗</a><span class="note">Survival · 82741672823049</span></td>
+<td class="count"><b>19,261</b></td><td class="other">—</td></tr><tr data-flags=""><td>#29</td>
+<td><a href="https://www.roblox.com/games/106379752368282" target="_blank" rel="noreferrer noopener"><b>portal tag</b> ↗</a><span class="note">Party &amp; Casual · 106379752368282</span></td>
+<td class="count"><b>13,948</b></td><td class="other">—</td></tr><tr data-flags=""><td>#30</td>
+<td><a href="https://www.roblox.com/games/115015965869678" target="_blank" rel="noreferrer noopener"><b>911 operator simulator</b> ↗</a><span class="note">Simulation · 115015965869678</span></td>
+<td class="count"><b>20,061</b></td><td class="other">—</td></tr><tr data-flags=""><td>#31</td>
+<td><a href="https://www.roblox.com/games/99109594838728" target="_blank" rel="noreferrer noopener"><b>Do Not Fart. 🎄</b> ↗</a><span class="note">Survival · 99109594838728</span></td>
+<td class="count"><b>12,431</b></td><td class="other">—</td></tr><tr data-flags=""><td>#32</td>
+<td><a href="https://www.roblox.com/games/80532598263122" target="_blank" rel="noreferrer noopener"><b>[⌛] QuietRiders</b> ↗</a><span class="note">Simulation · 80532598263122</span></td>
+<td class="count"><b>13,759</b></td><td class="other">—</td></tr><tr data-flags=""><td>#33</td>
+<td><a href="https://www.roblox.com/games/115997190865666" target="_blank" rel="noreferrer noopener"><b>Become The Boss!</b> ↗</a><span class="note">Simulation · 115997190865666</span></td>
+<td class="count"><b>20,790</b></td><td class="other">—</td></tr><tr data-flags=""><td>#34</td>
+<td><a href="https://www.roblox.com/games/101555967733974" target="_blank" rel="noreferrer noopener"><b>[🛠️] Build Your Pixel Island!</b> ↗</a><span class="note">Simulation · 101555967733974</span></td>
+<td class="count"><b>12,615</b></td><td class="other">—</td></tr><tr data-flags=""><td>#35</td>
+<td><a href="https://www.roblox.com/games/83949585701274" target="_blank" rel="noreferrer noopener"><b>[🗨] Word Battle!</b> ↗</a><span class="note">Puzzle · 83949585701274</span></td>
+<td class="count"><b>12,978</b></td><td class="other">—</td></tr><tr data-flags=""><td>#36</td>
+<td><a href="https://www.roblox.com/games/111604463267590" target="_blank" rel="noreferrer noopener"><b>TROLL Hug Stud Jumps</b> ↗</a><span class="note">Obby &amp; Platformer · 111604463267590</span></td>
+<td class="count"><b>2,484</b></td><td class="other">—</td></tr><tr data-flags=""><td>#37</td>
+<td><a href="https://www.roblox.com/games/83383222025255" target="_blank" rel="noreferrer noopener"><b>[🎄] Cookie Playground🍪</b> ↗</a><span class="note">Simulation · 83383222025255</span></td>
+<td class="count"><b>10,696</b></td><td class="other">—</td></tr><tr data-flags=""><td>#38</td>
+<td><a href="https://www.roblox.com/games/103535523451445" target="_blank" rel="noreferrer noopener"><b>Knife For Animals</b> ↗</a><span class="note">Simulation · 103535523451445</span></td>
+<td class="count"><b>15,025</b></td><td class="other">—</td></tr><tr data-flags=""><td>#39</td>
+<td><a href="https://www.roblox.com/games/138105410520271" target="_blank" rel="noreferrer noopener"><b>Freeze The Water 🧊</b> ↗</a><span class="note">Simulation · 138105410520271</span></td>
+<td class="count"><b>13,446</b></td><td class="other">—</td></tr><tr data-flags=""><td>#40</td>
+<td><a href="https://www.roblox.com/games/124363529152986" target="_blank" rel="noreferrer noopener"><b>Real Physics Destruction</b> ↗</a><span class="note">Simulation · 124363529152986</span></td>
+<td class="count"><b>10,849</b></td><td class="other">—</td></tr><tr data-flags=""><td>#41</td>
+<td><a href="https://www.roblox.com/games/136402012039736" target="_blank" rel="noreferrer noopener"><b>🎅COVERFALL [FPS]</b> ↗</a><span class="note">Shooter · 136402012039736</span></td>
+<td class="count"><b>12,419</b></td><td class="other">—</td></tr><tr data-flags=""><td>#42</td>
+<td><a href="https://www.roblox.com/games/84695591591923" target="_blank" rel="noreferrer noopener"><b>Drive An Uber [🎁]</b> ↗</a><span class="note">Simulation · 84695591591923</span></td>
+<td class="count"><b>25,227</b></td><td class="other">#88</td></tr><tr data-flags=""><td>#43</td>
+<td><a href="https://www.roblox.com/games/92392444713742" target="_blank" rel="noreferrer noopener"><b>[WORLD 3] Funny Bunny[1-4]</b> ↗</a><span class="note">Adventure · 92392444713742</span></td>
+<td class="count"><b>14,233</b></td><td class="other">—</td></tr><tr data-flags=""><td>#44</td>
+<td><a href="https://www.roblox.com/games/124079485347539" target="_blank" rel="noreferrer noopener"><b>HELMETCAM [NEW MAPS + MOBILE]</b> ↗</a><span class="note">Shooter · 124079485347539</span></td>
+<td class="count"><b>16,577</b></td><td class="other">—</td></tr><tr data-flags=""><td>#45</td>
+<td><a href="https://www.roblox.com/games/77232387362321" target="_blank" rel="noreferrer noopener"><b>PorePop! Removes Blackheads ASMR</b> ↗</a><span class="note">Simulation · 77232387362321</span></td>
+<td class="count"><b>14,908</b></td><td class="other">—</td></tr><tr data-flags=""><td>#46</td>
+<td><a href="https://www.roblox.com/games/79598072574330" target="_blank" rel="noreferrer noopener"><b>Anomalies During The Test</b> ↗</a><span class="note">Survival · 79598072574330</span></td>
+<td class="count"><b>10,954</b></td><td class="other">—</td></tr><tr data-flags=""><td>#47</td>
+<td><a href="https://www.roblox.com/games/92032458835785" target="_blank" rel="noreferrer noopener"><b>Dirt Fest [Sandbox]</b> ↗</a><span class="note">Simulation · 92032458835785</span></td>
+<td class="count"><b>12,843</b></td><td class="other">—</td></tr><tr data-flags=""><td>#48</td>
+<td><a href="https://www.roblox.com/games/100004149878976" target="_blank" rel="noreferrer noopener"><b>Fight 100 Ragdolls</b> ↗</a><span class="note">Action · 100004149878976</span></td>
+<td class="count"><b>14,387</b></td><td class="other">—</td></tr><tr data-flags=""><td>#49</td>
+<td><a href="https://www.roblox.com/games/87939973969989" target="_blank" rel="noreferrer noopener"><b>Lucy Says! [HORROR]</b> ↗</a><span class="note">Adventure · 87939973969989</span></td>
+<td class="count"><b>14,265</b></td><td class="other">—</td></tr><tr data-flags=""><td>#50</td>
+<td><a href="https://www.roblox.com/games/127877871885165" target="_blank" rel="noreferrer noopener"><b>(CHP 3) he ate them. [HORROR]</b> ↗</a><span class="note">Survival · 127877871885165</span></td>
+<td class="count"><b>11,897</b></td><td class="other">—</td></tr><tr data-flags=""><td>#51</td>
+<td><a href="https://www.roblox.com/games/99228700827400" target="_blank" rel="noreferrer noopener"><b>Chess Battle</b> ↗</a><span class="note">Strategy · 99228700827400</span></td>
+<td class="count"><b>10,406</b></td><td class="other">—</td></tr><tr data-flags=""><td>#52</td>
+<td><a href="https://www.roblox.com/games/121405506891190" target="_blank" rel="noreferrer noopener"><b>Build Your WaterPark [🎁]</b> ↗</a><span class="note">Simulation · 121405506891190</span></td>
+<td class="count"><b>14,433</b></td><td class="other">—</td></tr><tr data-flags=""><td>#53</td>
+<td><a href="https://www.roblox.com/games/94397424558090" target="_blank" rel="noreferrer noopener"><b>[🎄] Loot Monkeys</b> ↗</a><span class="note">Survival · 94397424558090</span></td>
+<td class="count"><b>13,707</b></td><td class="other">—</td></tr><tr data-flags=""><td>#54</td>
+<td><a href="https://www.roblox.com/games/114933900009778" target="_blank" rel="noreferrer noopener"><b>OpenCraft [NEW SMP 🌎]</b> ↗</a><span class="note">Simulation · 114933900009778</span></td>
+<td class="count"><b>21,177</b></td><td class="other">—</td></tr><tr data-flags=""><td>#55</td>
+<td><a href="https://www.roblox.com/games/133151378618377" target="_blank" rel="noreferrer noopener"><b>[🍀X2] Steal an Anime Pack</b> ↗</a><span class="note">Simulation · 133151378618377</span></td>
+<td class="count"><b>80,511</b></td><td class="other">#29</td></tr><tr data-flags=""><td>#56</td>
+<td><a href="https://www.roblox.com/games/125813586722043" target="_blank" rel="noreferrer noopener"><b>Dead Road: RV Escape 🚐</b> ↗</a><span class="note">Survival · 125813586722043</span></td>
+<td class="count"><b>11,378</b></td><td class="other">—</td></tr><tr data-flags=""><td>#57</td>
+<td><a href="https://www.roblox.com/games/115774184629019" target="_blank" rel="noreferrer noopener"><b>Color Panic Tower</b> ↗</a><span class="note">Obby &amp; Platformer · 115774184629019</span></td>
+<td class="count"><b>396</b></td><td class="other">—</td></tr><tr data-flags=""><td>#58</td>
+<td><a href="https://www.roblox.com/games/79262237891138" target="_blank" rel="noreferrer noopener"><b>[🎄XMAS] +1 Penalty Kick Evolution</b> ↗</a><span class="note">Simulation · 79262237891138</span></td>
+<td class="count"><b>14,415</b></td><td class="other">—</td></tr><tr data-flags=""><td>#59</td>
+<td><a href="https://www.roblox.com/games/100633911729968" target="_blank" rel="noreferrer noopener"><b>0 to 1000 mph</b> ↗</a><span class="note">Simulation · 100633911729968</span></td>
+<td class="count"><b>6,726</b></td><td class="other">—</td></tr><tr data-flags=""><td>#60</td>
+<td><a href="https://www.roblox.com/games/139937308216582" target="_blank" rel="noreferrer noopener"><b>[❄️UPD] Ride an E-Scooter</b> ↗</a><span class="note">Simulation · 139937308216582</span></td>
+<td class="count"><b>8,070</b></td><td class="other">—</td></tr><tr data-flags=""><td>#61</td>
+<td><a href="https://www.roblox.com/games/86308313310741" target="_blank" rel="noreferrer noopener"><b>Racing Legends</b> ↗</a><span class="note">Simulation · 86308313310741</span></td>
+<td class="count"><b>13,151</b></td><td class="other">—</td></tr><tr data-flags=""><td>#62</td>
+<td><a href="https://www.roblox.com/games/139256918603659" target="_blank" rel="noreferrer noopener"><b>🎄Don&#x27;t Match Answers❄️</b> ↗</a><span class="note">Party &amp; Casual · 139256918603659</span></td>
+<td class="count"><b>6,141</b></td><td class="other">—</td></tr><tr data-flags=""><td>#63</td>
+<td><a href="https://www.roblox.com/games/77455314188256" target="_blank" rel="noreferrer noopener"><b>Destroy Planets for Powers!</b> ↗</a><span class="note">Simulation · 77455314188256</span></td>
+<td class="count"><b>20,992</b></td><td class="other">—</td></tr><tr data-flags=""><td>#64</td>
+<td><a href="https://www.roblox.com/games/86133912102064" target="_blank" rel="noreferrer noopener"><b>[WORLD 3!] Fart Together</b> ↗</a><span class="note">Obby &amp; Platformer · 86133912102064</span></td>
+<td class="count"><b>7,310</b></td><td class="other">—</td></tr><tr data-flags=""><td>#65</td>
+<td><a href="https://www.roblox.com/games/128798909540153" target="_blank" rel="noreferrer noopener"><b>[🎅] Eat 1 Million Cookies 🍪</b> ↗</a><span class="note">Simulation · 128798909540153</span></td>
+<td class="count"><b>11,944</b></td><td class="other">—</td></tr><tr data-flags=""><td>#66</td>
+<td><a href="https://www.roblox.com/games/134359460940511" target="_blank" rel="noreferrer noopener"><b>[CHRISTMAS🎄] Shinobi Origins</b> ↗</a><span class="note">RPG · 134359460940511</span></td>
+<td class="count"><b>31,328</b></td><td class="other">#72</td></tr><tr data-flags=""><td>#67</td>
+<td><a href="https://www.roblox.com/games/87035032663611" target="_blank" rel="noreferrer noopener"><b>Gyeonil School</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 87035032663611</span></td>
+<td class="count"><b>14,407</b></td><td class="other">—</td></tr><tr data-flags=""><td>#68</td>
+<td><a href="https://www.roblox.com/games/101693721656489" target="_blank" rel="noreferrer noopener"><b>محاكي الحوادث</b> ↗</a><span class="note">Simulation · 101693721656489</span></td>
+<td class="count"><b>18,220</b></td><td class="other">—</td></tr><tr data-flags=""><td>#69</td>
+<td><a href="https://www.roblox.com/games/136552669312905" target="_blank" rel="noreferrer noopener"><b>Custom Tank Combat</b> ↗</a><span class="note">Shooter · 136552669312905</span></td>
+<td class="count"><b>15,858</b></td><td class="other">—</td></tr><tr data-flags=""><td>#70</td>
+<td><a href="https://www.roblox.com/games/125207366640886" target="_blank" rel="noreferrer noopener"><b>Decorate Rooms</b> ↗</a><span class="note">Simulation · 125207366640886</span></td>
+<td class="count"><b>6,334</b></td><td class="other">—</td></tr><tr data-flags=""><td>#71</td>
+<td><a href="https://www.roblox.com/games/93162532123427" target="_blank" rel="noreferrer noopener"><b>[BROW UPDATE] Lash &amp; Brow Studio Royale 💗</b> ↗</a><span class="note">Simulation · 93162532123427</span></td>
+<td class="count"><b>7,688</b></td><td class="other">—</td></tr><tr data-flags=""><td>#72</td>
+<td><a href="https://www.roblox.com/games/125547857038851" target="_blank" rel="noreferrer noopener"><b>🕺Trending Emote Dance</b> ↗</a><span class="note">Social · 125547857038851</span></td>
+<td class="count"><b>10,074</b></td><td class="other">—</td></tr><tr data-flags=""><td>#73</td>
+<td><a href="https://www.roblox.com/games/80782665641688" target="_blank" rel="noreferrer noopener"><b>[🎂] Decorate a Cake</b> ↗</a><span class="note">Simulation · 80782665641688</span></td>
+<td class="count"><b>6,619</b></td><td class="other">—</td></tr><tr data-flags=""><td>#74</td>
+<td><a href="https://www.roblox.com/games/90805252085767" target="_blank" rel="noreferrer noopener"><b>Horrors but Drops are Guns</b> ↗</a><span class="note">Survival · 90805252085767</span></td>
+<td class="count"><b>7,622</b></td><td class="other">—</td></tr><tr data-flags=""><td>#75</td>
+<td><a href="https://www.roblox.com/games/85665362410523" target="_blank" rel="noreferrer noopener"><b>[❄️] Build an Army!</b> ↗</a><span class="note">Simulation · 85665362410523</span></td>
+<td class="count"><b>16,989</b></td><td class="other">—</td></tr><tr data-flags=""><td>#76</td>
+<td><a href="https://www.roblox.com/games/15240723287" target="_blank" rel="noreferrer noopener"><b>Secret Staycation</b> ↗</a><span class="note">Adventure · 15240723287</span></td>
+<td class="count"><b>6,354</b></td><td class="other">—</td></tr><tr data-flags=""><td>#77</td>
+<td><a href="https://www.roblox.com/games/78710221869926" target="_blank" rel="noreferrer noopener"><b>Superhero Arena</b> ↗</a><span class="note">Action · 78710221869926</span></td>
+<td class="count"><b>11,936</b></td><td class="other">—</td></tr><tr data-flags=""><td>#78</td>
+<td><a href="https://www.roblox.com/games/70631759698187" target="_blank" rel="noreferrer noopener"><b>Coded Fashion Show</b> ↗</a><span class="note">Roleplay &amp; Avatar Sim · 70631759698187</span></td>
+<td class="count"><b>8,597</b></td><td class="other">—</td></tr><tr data-flags=""><td>#79</td>
+<td><a href="https://www.roblox.com/games/18799085098" target="_blank" rel="noreferrer noopener"><b>💀 Hide or OOF!</b> ↗</a><span class="note">Party &amp; Casual · 18799085098</span></td>
+<td class="count"><b>6,174</b></td><td class="other">—</td></tr><tr data-flags=""><td>#80</td>
+<td><a href="https://www.roblox.com/games/138528152638785" target="_blank" rel="noreferrer noopener"><b>Make Them Fit! ✂️</b> ↗</a><span class="note">Puzzle · 138528152638785</span></td>
+<td class="count"><b>3,927</b></td><td class="other">—</td></tr><tr data-flags=""><td>#81</td>
+<td><a href="https://www.roblox.com/games/87292738031203" target="_blank" rel="noreferrer noopener"><b>Real Futbol X [ALPHA]</b> ↗</a><span class="note">Sports &amp; Racing · 87292738031203</span></td>
+<td class="count"><b>9,473</b></td><td class="other">—</td></tr><tr data-flags=""><td>#82</td>
+<td><a href="https://www.roblox.com/games/85908534123135" target="_blank" rel="noreferrer noopener"><b>Flip for Profit [Auctions 🎩]</b> ↗</a><span class="note">Simulation · 85908534123135</span></td>
+<td class="count"><b>16,989</b></td><td class="other">—</td></tr><tr data-flags=""><td>#83</td>
+<td><a href="https://www.roblox.com/games/101917143091978" target="_blank" rel="noreferrer noopener"><b>Krampus [HORROR]</b> ↗</a><span class="note">Adventure · 101917143091978</span></td>
+<td class="count"><b>8,921</b></td><td class="other">—</td></tr><tr data-flags=""><td>#84</td>
+<td><a href="https://www.roblox.com/games/10554647907" target="_blank" rel="noreferrer noopener"><b>Tower of Coffee (Coffee Tower)</b> ↗</a><span class="note">Obby &amp; Platformer · 10554647907</span></td>
+<td class="count"><b>3,729</b></td><td class="other">—</td></tr><tr data-flags=""><td>#85</td>
+<td><a href="https://www.roblox.com/games/132567622075691" target="_blank" rel="noreferrer noopener"><b>Merge.io</b> ↗</a><span class="note">Simulation · 132567622075691</span></td>
+<td class="count"><b>6,432</b></td><td class="other">—</td></tr><tr data-flags=""><td>#86</td>
+<td><a href="https://www.roblox.com/games/125208899573310" target="_blank" rel="noreferrer noopener"><b>Mall Cop Sim</b> ↗</a><span class="note">Simulation · 125208899573310</span></td>
+<td class="count"><b>4,489</b></td><td class="other">—</td></tr><tr data-flags=""><td>#87</td>
+<td><a href="https://www.roblox.com/games/88980472967773" target="_blank" rel="noreferrer noopener"><b>Grow A Concert</b> ↗</a><span class="note">Simulation · 88980472967773</span></td>
+<td class="count"><b>7,346</b></td><td class="other">—</td></tr><tr data-flags=""><td>#88</td>
+<td><a href="https://www.roblox.com/games/128305027942532" target="_blank" rel="noreferrer noopener"><b>Free Fire Zone (MAX)</b> ↗</a><span class="note">Shooter · 128305027942532</span></td>
+<td class="count"><b>6,510</b></td><td class="other">—</td></tr><tr data-flags=""><td>#89</td>
+<td><a href="https://www.roblox.com/games/115705328300641" target="_blank" rel="noreferrer noopener"><b>[❄️] Jazz Band Simulator</b> ↗</a><span class="note">Entertainment · 115705328300641</span></td>
+<td class="count"><b>8,841</b></td><td class="other">—</td></tr><tr data-flags=""><td>#90</td>
+<td><a href="https://www.roblox.com/games/96076027606024" target="_blank" rel="noreferrer noopener"><b>[🎄UPD] Brutal Ape</b> ↗</a><span class="note">Survival · 96076027606024</span></td>
+<td class="count"><b>8,067</b></td><td class="other">—</td></tr><tr data-flags=""><td>#91</td>
+<td><a href="https://www.roblox.com/games/113426835987019" target="_blank" rel="noreferrer noopener"><b>[Rate Avatars 1 to 10🔥] Legend or Pass</b> ↗</a><span class="note">Party &amp; Casual · 113426835987019</span></td>
+<td class="count"><b>7,463</b></td><td class="other">—</td></tr><tr data-flags=""><td>#92</td>
+<td><a href="https://www.roblox.com/games/100300201120418" target="_blank" rel="noreferrer noopener"><b>[🥊] Be a Boxing Legend</b> ↗</a><span class="note">Simulation · 100300201120418</span></td>
+<td class="count"><b>8,395</b></td><td class="other">—</td></tr><tr data-flags=""><td>#93</td>
+<td><a href="https://www.roblox.com/games/12018893069" target="_blank" rel="noreferrer noopener"><b>Team Soccer 3v3</b> ↗</a><span class="note">Sports &amp; Racing · 12018893069</span></td>
+<td class="count"><b>5,010</b></td><td class="other">—</td></tr><tr data-flags=""><td>#94</td>
+<td><a href="https://www.roblox.com/games/109267765515166" target="_blank" rel="noreferrer noopener"><b>[🎄] 100 Nights in Dino World</b> ↗</a><span class="note">Survival · 109267765515166</span></td>
+<td class="count"><b>7,787</b></td><td class="other">—</td></tr><tr data-flags=""><td>#95</td>
+<td><a href="https://www.roblox.com/games/103334120494551" target="_blank" rel="noreferrer noopener"><b>Build Your House! 🔨</b> ↗</a><span class="note">Simulation · 103334120494551</span></td>
+<td class="count"><b>8,396</b></td><td class="other">—</td></tr><tr data-flags=""><td>#96</td>
+<td><a href="https://www.roblox.com/games/96713292621821" target="_blank" rel="noreferrer noopener"><b>[CLANS] 😈 Steal &amp; Defend Pets</b> ↗</a><span class="note">Simulation · 96713292621821</span></td>
+<td class="count"><b>12,204</b></td><td class="other">—</td></tr><tr data-flags=""><td>#97</td>
+<td><a href="https://www.roblox.com/games/75210981059592" target="_blank" rel="noreferrer noopener"><b>Gears Testing Place💥</b> ↗</a><span class="note">Action · 75210981059592</span></td>
+<td class="count"><b>4,296</b></td><td class="other">—</td></tr><tr data-flags=""><td>#98</td>
+<td><a href="https://www.roblox.com/games/82236937626744" target="_blank" rel="noreferrer noopener"><b>Tame A CatBoy!</b> ↗</a><span class="note">Simulation · 82236937626744</span></td>
+<td class="count"><b>12,992</b></td><td class="other">—</td></tr><tr data-flags=""><td>#99</td>
+<td><a href="https://www.roblox.com/games/80837916134789" target="_blank" rel="noreferrer noopener"><b>✨ Byteonix Avatar Editor</b> ↗</a><span class="note">Shopping · 80837916134789</span></td>
+<td class="count"><b>6,684</b></td><td class="other">—</td></tr><tr data-flags=""><td>#100</td>
+<td><a href="https://www.roblox.com/games/104699343486922" target="_blank" rel="noreferrer noopener"><b>❄️The Purge</b> ↗</a><span class="note">Survival · 104699343486922</span></td>
+<td class="count"><b>6,309</b></td><td class="other">—</td></tr></tbody></table>
+<div class="empty" hidden>No matches. Try another term or clear the filter.</div></div></div></section><section id="creators"><h2>Creator uploads</h2><p>19 Dec 2026 19:22:38 UTC to 26 Dec 2026 19:22:38 UTC</p>
+<p>Public YouTube metadata from a selected panel. Description links are <b>unverified leads</b>.
+Open the video to check what was played. Links alone establish neither gameplay nor sponsorship.
+Missing links and missing results leave coverage unknown.</p><div class="warn">Possibly truncated, flagged or failed feeds · KreekCraft, Cookie Cutter. See coverage below.</div><details><summary>Feed coverage · 11 of 11 feeds read</summary><p><b><a href="https://www.youtube.com/channel/UCm-X6o81nRsXQTmqpyArkBQ" target="_blank" rel="noreferrer noopener">Flamingo ↗</a></b> · Read · 26 Dec 2026 19:22:39 UTC
+<span class="note">Oldest feed entry · 27 Nov 2026 03:55:09 UTC</span></p>
+<p><b><a href="https://www.youtube.com/channel/UCUk7VggtJdo9XYTy3Z5QVAw" target="_blank" rel="noreferrer noopener">ItsFunneh ↗</a></b> · Read · 26 Dec 2026 19:22:39 UTC
+<span class="note">Oldest feed entry · 21 Nov 2026 20:00:31 UTC</span></p>
+<p><b><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a></b> · Read · 26 Dec 2026 19:22:39 UTC
+<span class="note">Oldest feed entry · 21 Dec 2026 02:46:07 UTC</span></p>
+<div class="warn">Window may be truncated. Oldest available entry is newer than the start.</div><p><b><a href="https://www.youtube.com/channel/UChd1FPXykD4pust3ljzq6hQ" target="_blank" rel="noreferrer noopener">Thinknoodles ↗</a></b> · Read · 26 Dec 2026 19:22:39 UTC
+<span class="note">Oldest feed entry · 15 Dec 2026 12:30:15 UTC</span></p>
+<p><b><a href="https://www.youtube.com/channel/UCRkuUgtDAL4XSU5jB40J_wA" target="_blank" rel="noreferrer noopener">Foltyn ↗</a></b> · Read · 26 Dec 2026 19:22:40 UTC
+<span class="note">Oldest feed entry · 10 Dec 2026 09:44:01 UTC</span></p>
+<p><b><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a></b> · Read · 26 Dec 2026 19:22:40 UTC
+<span class="note">Oldest feed entry · 21 Dec 2026 19:00:36 UTC</span></p>
+<div class="warn">Window may be truncated. Oldest available entry is newer than the start.</div><p><b><a href="https://www.youtube.com/channel/UCkzcS2nsFWPet2Mh_OXvXDg" target="_blank" rel="noreferrer noopener">SunnyxMisty ↗</a></b> · Read · 26 Dec 2026 19:22:40 UTC
+<span class="note">Oldest feed entry · 15 Oct 2026 15:00:20 UTC</span></p>
+<p><b><a href="https://www.youtube.com/channel/UCquKkmifC6eDU-bbKxqjJgw" target="_blank" rel="noreferrer noopener">TanqR ↗</a></b> · Read · 26 Dec 2026 19:22:40 UTC
+<span class="note">Oldest feed entry · 04 Aug 2026 15:27:45 UTC</span></p>
+<p><b><a href="https://www.youtube.com/channel/UCEMOZ_fY37Eeu7vIAynxKUg" target="_blank" rel="noreferrer noopener">RussoPlays ↗</a></b> · Read · 26 Dec 2026 19:22:41 UTC
+<span class="note">Oldest feed entry · 21 Nov 2026 17:15:08 UTC</span></p>
+<p><b><a href="https://www.youtube.com/channel/UCOZsMcbEwVbEIKW4nMNTIVA" target="_blank" rel="noreferrer noopener">Kitt Gaming ↗</a></b> · Read · 26 Dec 2026 19:22:41 UTC
+<span class="note">Oldest feed entry · 09 Dec 2026 06:04:22 UTC</span></p>
+<p><b><a href="https://www.youtube.com/channel/UCrkfdiZ4pF3f5waQaJtjXew" target="_blank" rel="noreferrer noopener">GWK ↗</a></b> · Read · 26 Dec 2026 19:22:41 UTC
+<span class="note">Oldest feed entry · 09 Dec 2026 00:47:24 UTC</span></p>
+</details><div data-filter>
+<div class="tools"><input type="search" placeholder="Find a creator, title or linked place" aria-label="Find a creator, title or linked place">
+<select aria-label="Filter creator uploads"><option value="">All uploads</option><option value="linked">With place links</option><option value="chart">Place on either chart</option></select><output aria-live="polite">87 rows</output></div>
+<p class="print-filter"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="creator uploads">
+<table aria-label="creator uploads"><thead><tr><th class="date">Creator · UTC</th><th>Video</th><th class="links">Unverified leads</th></tr></thead><tbody><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">26 Dec 2026 17:15</span></td>
+<td><a href="https://www.youtube.com/watch?v=6wRWpNRgSNU" target="_blank" rel="noreferrer noopener"><b>TRADING MEGA AURELICORN In Adopt Me</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked chart"><td class="date"><a href="https://www.youtube.com/channel/UChd1FPXykD4pust3ljzq6hQ" target="_blank" rel="noreferrer noopener">Thinknoodles ↗</a><span class="note">26 Dec 2026 12:08</span></td>
+<td><a href="https://www.youtube.com/watch?v=oO4HPJx4WkY" target="_blank" rel="noreferrer noopener"><b>THEY PUT GOOFY IN A ROBLOX HORROR GAME?!</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/115294138309655" target="_blank" rel="noreferrer noopener">GOOF [HORROR] · 115294138309655 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCkzcS2nsFWPet2Mh_OXvXDg" target="_blank" rel="noreferrer noopener">SunnyxMisty ↗</a><span class="note">26 Dec 2026 12:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=QlPd8I91Ov0" target="_blank" rel="noreferrer noopener"><b>Every Time I Tested My Friend To See If They Would SCAM ME In Adopt Me! 😱 *SHOCKING* (Part 1)</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCOZsMcbEwVbEIKW4nMNTIVA" target="_blank" rel="noreferrer noopener">Kitt Gaming ↗</a><span class="note">26 Dec 2026 08:33</span></td>
+<td><a href="https://www.youtube.com/watch?v=a31iDdrkwTk" target="_blank" rel="noreferrer noopener"><b>i rolled 1000 Christmas Gacha To Get ALL NEW Skins In Blox Fruits</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCOZsMcbEwVbEIKW4nMNTIVA" target="_blank" rel="noreferrer noopener">Kitt Gaming ↗</a><span class="note">26 Dec 2026 05:38</span></td>
+<td><a href="https://www.youtube.com/watch?v=DWOJkWo0AsA" target="_blank" rel="noreferrer noopener"><b>🔴 Blox Fruits AWAKENING VENOM FRUIT</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">26 Dec 2026 02:13</span></td>
+<td><a href="https://www.youtube.com/watch?v=aibx6fkvvU0" target="_blank" rel="noreferrer noopener"><b>giving everyone robux for christmas</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCrkfdiZ4pF3f5waQaJtjXew" target="_blank" rel="noreferrer noopener">GWK ↗</a><span class="note">26 Dec 2026 00:09</span></td>
+<td><a href="https://www.youtube.com/watch?v=MoxqZSrTEoA" target="_blank" rel="noreferrer noopener"><b>i wasn&#x27;t ready for this christmas horror game.</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked chart"><td class="date"><a href="https://www.youtube.com/channel/UCEMOZ_fY37Eeu7vIAynxKUg" target="_blank" rel="noreferrer noopener">RussoPlays ↗</a><span class="note">25 Dec 2026 22:17</span></td>
+<td><a href="https://www.youtube.com/watch?v=EIK8g4tuzus" target="_blank" rel="noreferrer noopener"><b>PET SIMULATOR X FINALLY ADDED THIS...</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/8737899170" target="_blank" rel="noreferrer noopener">🎄 [SPOOKMAS] Pet Simulator 99! 🛷 · 8737899170 ↗</a></td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCUk7VggtJdo9XYTy3Z5QVAw" target="_blank" rel="noreferrer noopener">ItsFunneh ↗</a><span class="note">25 Dec 2026 20:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=GeWXm287gIo" target="_blank" rel="noreferrer noopener"><b>PINKIE PIE STOLE CHRISTMAS IN ROBLOX!</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/75815532269840" target="_blank" rel="noreferrer noopener">Place · 75815532269840 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UChd1FPXykD4pust3ljzq6hQ" target="_blank" rel="noreferrer noopener">Thinknoodles ↗</a><span class="note">25 Dec 2026 20:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=sqsuMFvmdC0" target="_blank" rel="noreferrer noopener"><b>This Took 47 Takes.. #shorts</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">25 Dec 2026 18:14</span></td>
+<td><a href="https://www.youtube.com/watch?v=1SY19M3LPZE" target="_blank" rel="noreferrer noopener"><b>Adopt Me Christmas Admin Abuse FREE PET! #roblox #adoptme #shorts</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCRkuUgtDAL4XSU5jB40J_wA" target="_blank" rel="noreferrer noopener">Foltyn ↗</a><span class="note">25 Dec 2026 17:44</span></td>
+<td><a href="https://www.youtube.com/watch?v=4Bj7ZJLb89k" target="_blank" rel="noreferrer noopener"><b>ROBLOX CAR CRASH SIMULATOR..</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">25 Dec 2026 13:15</span></td>
+<td><a href="https://www.youtube.com/watch?v=cuX39WgqBSI" target="_blank" rel="noreferrer noopener"><b>Mega Neon Aurelicorn In Adopt Me! #roblox #adoptme #shorts</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UChd1FPXykD4pust3ljzq6hQ" target="_blank" rel="noreferrer noopener">Thinknoodles ↗</a><span class="note">25 Dec 2026 12:14</span></td>
+<td><a href="https://www.youtube.com/watch?v=NFWx__ks9Bg" target="_blank" rel="noreferrer noopener"><b>Roblox DOORS DUST TO DUST! [Mini DOORSVERSE Challenge]</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">25 Dec 2026 11:30</span></td>
+<td><a href="https://www.youtube.com/watch?v=38BzVgLXnD0" target="_blank" rel="noreferrer noopener"><b>24 Hours To Get THIS FREE PET In Adopt Me! #roblox #adoptme #adoptmeroblox</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">25 Dec 2026 10:30</span></td>
+<td><a href="https://www.youtube.com/watch?v=joBkIW9kJFs" target="_blank" rel="noreferrer noopener"><b>Making Neon AURELICORN In Adopt Me! #roblox #adoptme #shorts</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">25 Dec 2026 06:49</span></td>
+<td><a href="https://www.youtube.com/watch?v=prt8eV7dKxM" target="_blank" rel="noreferrer noopener"><b>#shorts TRACKING SANTA 2026 (CHRISTMAS EVE)</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">25 Dec 2026 06:24</span></td>
+<td><a href="https://www.youtube.com/watch?v=ZHWHarIo5-8" target="_blank" rel="noreferrer noopener"><b>🔴LIVE! TRACKING SANTA 2026 (CHRISTMAS EVE)</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCm-X6o81nRsXQTmqpyArkBQ" target="_blank" rel="noreferrer noopener">Flamingo ↗</a><span class="note">25 Dec 2026 01:01</span></td>
+<td><a href="https://www.youtube.com/watch?v=sKLPBiTxAuI" target="_blank" rel="noreferrer noopener"><b>Twas The Night Before Cleetus</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCOZsMcbEwVbEIKW4nMNTIVA" target="_blank" rel="noreferrer noopener">Kitt Gaming ↗</a><span class="note">25 Dec 2026 00:46</span></td>
+<td><a href="https://www.youtube.com/watch?v=q8CSPh6byXs" target="_blank" rel="noreferrer noopener"><b>Blox Fruits Just Changed FOREVER!</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCrkfdiZ4pF3f5waQaJtjXew" target="_blank" rel="noreferrer noopener">GWK ↗</a><span class="note">24 Dec 2026 22:34</span></td>
+<td><a href="https://www.youtube.com/watch?v=imCaQkQ_QpI" target="_blank" rel="noreferrer noopener"><b>Roblox Horror Stories Chapter 2.. I Don’t Trust Ethan Anymore..</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/122110802796804" target="_blank" rel="noreferrer noopener">Place · 122110802796804 ↗</a></td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCEMOZ_fY37Eeu7vIAynxKUg" target="_blank" rel="noreferrer noopener">RussoPlays ↗</a><span class="note">24 Dec 2026 22:30</span></td>
+<td><a href="https://www.youtube.com/watch?v=HxuaEKeVo4U" target="_blank" rel="noreferrer noopener"><b>I FINALLY BEAT THE FIRST GYM IN ELEONS!!</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/135338626509366" target="_blank" rel="noreferrer noopener">Place · 135338626509366 ↗</a></td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCquKkmifC6eDU-bbKxqjJgw" target="_blank" rel="noreferrer noopener">TanqR ↗</a><span class="note">24 Dec 2026 20:14</span></td>
+<td><a href="https://www.youtube.com/watch?v=d9KF3l8rbZI" target="_blank" rel="noreferrer noopener"><b>they made this Roblox game for me..</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/72169370437173" target="_blank" rel="noreferrer noopener">Place · 72169370437173 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">24 Dec 2026 20:03</span></td>
+<td><a href="https://www.youtube.com/watch?v=qxEMcKkX58E" target="_blank" rel="noreferrer noopener"><b>What happened to LankyBox?</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">24 Dec 2026 19:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=bNFrcO19gVE" target="_blank" rel="noreferrer noopener"><b>Race &amp; Unlock 4 FREE UGC Items in Roblox #shorts #roblox</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCOZsMcbEwVbEIKW4nMNTIVA" target="_blank" rel="noreferrer noopener">Kitt Gaming ↗</a><span class="note">24 Dec 2026 17:56</span></td>
+<td><a href="https://www.youtube.com/watch?v=gVLtRfd6Vcg" target="_blank" rel="noreferrer noopener"><b>🔴 BLOX FRUITS VENOM REWORK UPDATE 31 OFFICIAL COUNTDOWN!</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCRkuUgtDAL4XSU5jB40J_wA" target="_blank" rel="noreferrer noopener">Foltyn ↗</a><span class="note">24 Dec 2026 17:42</span></td>
+<td><a href="https://www.youtube.com/watch?v=PK6iVafiVY8" target="_blank" rel="noreferrer noopener"><b>Reacting To The Jupiter Incident</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">24 Dec 2026 17:31</span></td>
+<td><a href="https://www.youtube.com/watch?v=kb9CYWQKx5s" target="_blank" rel="noreferrer noopener"><b>Roblox added time limits.. ⌛</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">24 Dec 2026 17:15</span></td>
+<td><a href="https://www.youtube.com/watch?v=CQnlIJk9XbI" target="_blank" rel="noreferrer noopener"><b>Trading Aurelicorn In Adopt Me Christmas Update! CRAZY TRADES</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UChd1FPXykD4pust3ljzq6hQ" target="_blank" rel="noreferrer noopener">Thinknoodles ↗</a><span class="note">24 Dec 2026 12:08</span></td>
+<td><a href="https://www.youtube.com/watch?v=vGIPGEp2sHY" target="_blank" rel="noreferrer noopener"><b>SHILOH &amp; BROS Reacted To MY DOORS IN REAL LIFE Video!!</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">24 Dec 2026 11:15</span></td>
+<td><a href="https://www.youtube.com/watch?v=ZhmWkXnwCFs" target="_blank" rel="noreferrer noopener"><b>Gifting Free Strawberry Hatchlings In Adopt Me! Subscribe #adoptme #roblox #shorts</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCm-X6o81nRsXQTmqpyArkBQ" target="_blank" rel="noreferrer noopener">Flamingo ↗</a><span class="note">24 Dec 2026 04:58</span></td>
+<td><a href="https://www.youtube.com/watch?v=9rmmTO5-tXk" target="_blank" rel="noreferrer noopener"><b>GTA 7</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked chart"><td class="date"><a href="https://www.youtube.com/channel/UCrkfdiZ4pF3f5waQaJtjXew" target="_blank" rel="noreferrer noopener">GWK ↗</a><span class="note">24 Dec 2026 04:08</span></td>
+<td><a href="https://www.youtube.com/watch?v=_xp6aASyWdc" target="_blank" rel="noreferrer noopener"><b>If That’s My Auntie.. Who’s Behind Her? (Roblox)</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/101258063161533" target="_blank" rel="noreferrer noopener">THATS NOT AUNTIE · 101258063161533 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">24 Dec 2026 01:33</span></td>
+<td><a href="https://www.youtube.com/watch?v=uhl5DwdgnrA" target="_blank" rel="noreferrer noopener"><b>DAVID BASZUCKI IS MAD</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCRkuUgtDAL4XSU5jB40J_wA" target="_blank" rel="noreferrer noopener">Foltyn ↗</a><span class="note">24 Dec 2026 01:03</span></td>
+<td><a href="https://www.youtube.com/watch?v=FDu6rzu8dA0" target="_blank" rel="noreferrer noopener"><b>Roblox He Ate Them Chapter 3 W/ Steak!</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">23 Dec 2026 23:07</span></td>
+<td><a href="https://www.youtube.com/watch?v=AN5gbLLVDhs" target="_blank" rel="noreferrer noopener"><b>kids can&#x27;t play roblox anymore? 😭🥀</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">23 Dec 2026 22:17</span></td>
+<td><a href="https://www.youtube.com/watch?v=9wui-1Gs7Fw" target="_blank" rel="noreferrer noopener"><b>I finally played Dandy&#x27;s World..</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCEMOZ_fY37Eeu7vIAynxKUg" target="_blank" rel="noreferrer noopener">RussoPlays ↗</a><span class="note">23 Dec 2026 22:15</span></td>
+<td><a href="https://www.youtube.com/watch?v=0M3OvNgd6EQ" target="_blank" rel="noreferrer noopener"><b>Eleons HAS A BIG PROBLEM...</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/135338626509366" target="_blank" rel="noreferrer noopener">Place · 135338626509366 ↗</a></td></tr><tr data-flags="linked chart"><td class="date"><a href="https://www.youtube.com/channel/UCUk7VggtJdo9XYTy3Z5QVAw" target="_blank" rel="noreferrer noopener">ItsFunneh ↗</a><span class="note">23 Dec 2026 20:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=s1GUrtI4-U4" target="_blank" rel="noreferrer noopener"><b>SANTA DOESN&#x27;T KNOCK... Roblox Story!</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/71589465531690" target="_blank" rel="noreferrer noopener">Santa Doesn&#x27;t Knock [HORROR] · 71589465531690 ↗</a></td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCquKkmifC6eDU-bbKxqjJgw" target="_blank" rel="noreferrer noopener">TanqR ↗</a><span class="note">23 Dec 2026 19:45</span></td>
+<td><a href="https://www.youtube.com/watch?v=sKdZdvfBrH8" target="_blank" rel="noreferrer noopener"><b>I&#x27;m addicted to this shooter game in roblox..</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/90184287580174" target="_blank" rel="noreferrer noopener">Place · 90184287580174 ↗</a></td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">23 Dec 2026 19:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=IyRB3cuAkKw" target="_blank" rel="noreferrer noopener"><b>The New Angry Birds Movie Has a Roblox Game! With FREE UGC! #roblox #shorts</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/95568014894521" target="_blank" rel="noreferrer noopener">Place · 95568014894521 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">23 Dec 2026 17:45</span></td>
+<td><a href="https://www.youtube.com/watch?v=ygBsdRKMK7E" target="_blank" rel="noreferrer noopener"><b>ALL Final Christmas Pets In Adopt Me! Subscribe #roblox #shorts</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">23 Dec 2026 15:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=zv4FotJ0XAc" target="_blank" rel="noreferrer noopener"><b>Adopt Me New Gifting Update! (FREE PETS)</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UChd1FPXykD4pust3ljzq6hQ" target="_blank" rel="noreferrer noopener">Thinknoodles ↗</a><span class="note">23 Dec 2026 12:48</span></td>
+<td><a href="https://www.youtube.com/watch?v=txAQhCfLsJs" target="_blank" rel="noreferrer noopener"><b>ROBLOX FLUSH?! [Full Game ENDING]</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/128880050510088" target="_blank" rel="noreferrer noopener">Place · 128880050510088 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCRkuUgtDAL4XSU5jB40J_wA" target="_blank" rel="noreferrer noopener">Foltyn ↗</a><span class="note">23 Dec 2026 08:35</span></td>
+<td><a href="https://www.youtube.com/watch?v=x8M2168-vQY" target="_blank" rel="noreferrer noopener"><b>ROBLOX DON&#x27;T STOP DRIVING..</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCOZsMcbEwVbEIKW4nMNTIVA" target="_blank" rel="noreferrer noopener">Kitt Gaming ↗</a><span class="note">23 Dec 2026 02:32</span></td>
+<td><a href="https://www.youtube.com/watch?v=ODxNuSX8AJA" target="_blank" rel="noreferrer noopener"><b>RATING your BLOX FRUITS GAMING SETUPS</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCEMOZ_fY37Eeu7vIAynxKUg" target="_blank" rel="noreferrer noopener">RussoPlays ↗</a><span class="note">23 Dec 2026 00:33</span></td>
+<td><a href="https://www.youtube.com/watch?v=fmc63Da6ljg" target="_blank" rel="noreferrer noopener"><b>I HATCHED A MYTHICAL ELEON IN ELEONS!!</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/135338626509366" target="_blank" rel="noreferrer noopener">Place · 135338626509366 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCRkuUgtDAL4XSU5jB40J_wA" target="_blank" rel="noreferrer noopener">Foltyn ↗</a><span class="note">23 Dec 2026 00:16</span></td>
+<td><a href="https://www.youtube.com/watch?v=9TbsYLscNzM" target="_blank" rel="noreferrer noopener"><b>MINECRAFT Has a SECRET NEW WORLD?!</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCEMOZ_fY37Eeu7vIAynxKUg" target="_blank" rel="noreferrer noopener">RussoPlays ↗</a><span class="note">22 Dec 2026 22:08</span></td>
+<td><a href="https://www.youtube.com/watch?v=wIvkW3Ao7P4" target="_blank" rel="noreferrer noopener"><b>ELEONS OFFICIAL RELEASE PARTY!! *ROBLOX POKEMON*</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/135338626509366" target="_blank" rel="noreferrer noopener">Place · 135338626509366 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">22 Dec 2026 22:03</span></td>
+<td><a href="https://www.youtube.com/watch?v=spcGSLKRzyU" target="_blank" rel="noreferrer noopener"><b>They want to kill Roblox.</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">22 Dec 2026 18:58</span></td>
+<td><a href="https://www.youtube.com/watch?v=qUtj7meTC-8" target="_blank" rel="noreferrer noopener"><b>Did I Get Hacked In Adopt Me? #roblox #adoptme #adoptmeroblox #shorts</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">22 Dec 2026 17:23</span></td>
+<td><a href="https://www.youtube.com/watch?v=Cy9A1T_8ds0" target="_blank" rel="noreferrer noopener"><b>roblox this isn&#x27;t fair 😭</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCkzcS2nsFWPet2Mh_OXvXDg" target="_blank" rel="noreferrer noopener">SunnyxMisty ↗</a><span class="note">22 Dec 2026 17:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=WzB2W_1HW5s" target="_blank" rel="noreferrer noopener"><b>I only got a drum for Christmas..but it had a secret!😱🤭</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">22 Dec 2026 17:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=0hGFGLYVY5o" target="_blank" rel="noreferrer noopener"><b>Trading 100 Snowy Cookie In Adopt Me</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCquKkmifC6eDU-bbKxqjJgw" target="_blank" rel="noreferrer noopener">TanqR ↗</a><span class="note">22 Dec 2026 16:29</span></td>
+<td><a href="https://www.youtube.com/watch?v=OCm4kVUnHpU" target="_blank" rel="noreferrer noopener"><b>I Built on Top of the Map in Roblox Voxel Wars.. It&#x27;s BROKEN!</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">22 Dec 2026 16:16</span></td>
+<td><a href="https://www.youtube.com/watch?v=hv8d4kjlNQk" target="_blank" rel="noreferrer noopener"><b>i&#x27;m getting banned 😭</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCm-X6o81nRsXQTmqpyArkBQ" target="_blank" rel="noreferrer noopener">Flamingo ↗</a><span class="note">22 Dec 2026 12:40</span></td>
+<td><a href="https://www.youtube.com/watch?v=PX3HiwSnEIE" target="_blank" rel="noreferrer noopener"><b>I BETRAYED everyone in Total Roblox Drama</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/4889315193" target="_blank" rel="noreferrer noopener">Place · 4889315193 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UChd1FPXykD4pust3ljzq6hQ" target="_blank" rel="noreferrer noopener">Thinknoodles ↗</a><span class="note">22 Dec 2026 12:08</span></td>
+<td><a href="https://www.youtube.com/watch?v=VkwNK8R6xBs" target="_blank" rel="noreferrer noopener"><b>If Among Us Had a Time Loop! (Shiloh &amp; Bros Reaction)</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCRkuUgtDAL4XSU5jB40J_wA" target="_blank" rel="noreferrer noopener">Foltyn ↗</a><span class="note">22 Dec 2026 08:14</span></td>
+<td><a href="https://www.youtube.com/watch?v=fSxCev-NC-s" target="_blank" rel="noreferrer noopener"><b>ROBLOX JUPITER 2011 INCIDENT..</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCOZsMcbEwVbEIKW4nMNTIVA" target="_blank" rel="noreferrer noopener">Kitt Gaming ↗</a><span class="note">22 Dec 2026 07:02</span></td>
+<td><a href="https://www.youtube.com/watch?v=nvNtdeKdsJQ" target="_blank" rel="noreferrer noopener"><b>Blox Fruits UNEXPECTED FRUIT!!</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCOZsMcbEwVbEIKW4nMNTIVA" target="_blank" rel="noreferrer noopener">Kitt Gaming ↗</a><span class="note">22 Dec 2026 04:01</span></td>
+<td><a href="https://www.youtube.com/watch?v=LONDCyobt_0" target="_blank" rel="noreferrer noopener"><b>BLOX FRUITS Christmas Update Venom Rework TRAILER COUNTDOWN!!</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">21 Dec 2026 23:37</span></td>
+<td><a href="https://www.youtube.com/watch?v=1EAb2jdjLwE" target="_blank" rel="noreferrer noopener"><b>BITE BY NIGHT IS BACK</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">21 Dec 2026 21:06</span></td>
+<td><a href="https://www.youtube.com/watch?v=AevV2dY1E0k" target="_blank" rel="noreferrer noopener"><b>welp. roblox deleted it.</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCquKkmifC6eDU-bbKxqjJgw" target="_blank" rel="noreferrer noopener">TanqR ↗</a><span class="note">21 Dec 2026 20:06</span></td>
+<td><a href="https://www.youtube.com/watch?v=hPz-964HWVE" target="_blank" rel="noreferrer noopener"><b>Roblox&#x27;s Most Addictive Simulator is BACK..</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">21 Dec 2026 19:58</span></td>
+<td><a href="https://www.youtube.com/watch?v=L_W78UN8-qw" target="_blank" rel="noreferrer noopener"><b>FREE MEGA NEON BAT Dragon In Adopt Me! #roblox #adoptme #adoptmeroblox #shorts</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">21 Dec 2026 19:43</span></td>
+<td><a href="https://www.youtube.com/watch?v=q5KlK2aU8sU" target="_blank" rel="noreferrer noopener"><b>banned for child safety 🥀</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCCmU8bUAkCkLEmeTaicIpmw" target="_blank" rel="noreferrer noopener">Cookie Cutter ↗</a><span class="note">21 Dec 2026 19:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=q3f-o4a0AIQ" target="_blank" rel="noreferrer noopener"><b>Adopt Me Christmas Final Update!</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCkzcS2nsFWPet2Mh_OXvXDg" target="_blank" rel="noreferrer noopener">SunnyxMisty ↗</a><span class="note">21 Dec 2026 19:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=LA97hygBfiQ" target="_blank" rel="noreferrer noopener"><b>My 5 year old cousin roasted my WHOLE FAMILY so I did this..😱😭</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCEMOZ_fY37Eeu7vIAynxKUg" target="_blank" rel="noreferrer noopener">RussoPlays ↗</a><span class="note">21 Dec 2026 18:15</span></td>
+<td><a href="https://www.youtube.com/watch?v=FS1bxfHzir4" target="_blank" rel="noreferrer noopener"><b>ELEONS IS ACTUALLY SO HARD... *APEX ELEON*</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/135338626509366" target="_blank" rel="noreferrer noopener">Place · 135338626509366 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCkzcS2nsFWPet2Mh_OXvXDg" target="_blank" rel="noreferrer noopener">SunnyxMisty ↗</a><span class="note">21 Dec 2026 18:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=P-Dc4R5-s_A" target="_blank" rel="noreferrer noopener"><b>Being a bacon is now ILLEGAL in Roblox! 😱</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCkzcS2nsFWPet2Mh_OXvXDg" target="_blank" rel="noreferrer noopener">SunnyxMisty ↗</a><span class="note">21 Dec 2026 17:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=FEk9JDBF4Ss" target="_blank" rel="noreferrer noopener"><b>I lost my best friend because of this Roblox game..😭</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked chart"><td class="date"><a href="https://www.youtube.com/channel/UCrkfdiZ4pF3f5waQaJtjXew" target="_blank" rel="noreferrer noopener">GWK ↗</a><span class="note">21 Dec 2026 14:44</span></td>
+<td><a href="https://www.youtube.com/watch?v=_jMxxPgn460" target="_blank" rel="noreferrer noopener"><b>I SPENT THE NIGHT IN THE WRONG HOUSE… (He Ate Them Chapter 3)</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/127877871885165" target="_blank" rel="noreferrer noopener">(CHP 3) he ate them. [HORROR] · 127877871885165 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UChd1FPXykD4pust3ljzq6hQ" target="_blank" rel="noreferrer noopener">Thinknoodles ↗</a><span class="note">21 Dec 2026 12:08</span></td>
+<td><a href="https://www.youtube.com/watch?v=yRV31DRIc68" target="_blank" rel="noreferrer noopener"><b>ROBLOX PEPPA&#x27;S HOUSE [Anomaly Horror]</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCOZsMcbEwVbEIKW4nMNTIVA" target="_blank" rel="noreferrer noopener">Kitt Gaming ↗</a><span class="note">21 Dec 2026 06:13</span></td>
+<td><a href="https://www.youtube.com/watch?v=n7ZIJUoTtao" target="_blank" rel="noreferrer noopener"><b>i Made Blox Fruits 2</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/103565273816111" target="_blank" rel="noreferrer noopener">Place · 103565273816111 ↗</a></td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCEMOZ_fY37Eeu7vIAynxKUg" target="_blank" rel="noreferrer noopener">RussoPlays ↗</a><span class="note">21 Dec 2026 05:07</span></td>
+<td><a href="https://www.youtube.com/watch?v=UQT5LCHQTg4" target="_blank" rel="noreferrer noopener"><b>THIS NEW ROBLOX POKÉMON GAME IS AMAZING!! *ELEONS* #roblox #gaming</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/135338626509366" target="_blank" rel="noreferrer noopener">Place · 135338626509366 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCxsk7hqE_CwZWGEJEkGanbA" target="_blank" rel="noreferrer noopener">KreekCraft ↗</a><span class="note">21 Dec 2026 02:46</span></td>
+<td><a href="https://www.youtube.com/watch?v=HTTox-UTqUk" target="_blank" rel="noreferrer noopener"><b>roblox will ban you for this..</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCEMOZ_fY37Eeu7vIAynxKUg" target="_blank" rel="noreferrer noopener">RussoPlays ↗</a><span class="note">20 Dec 2026 22:45</span></td>
+<td><a href="https://www.youtube.com/watch?v=xTX5U4bxQUg" target="_blank" rel="noreferrer noopener"><b>ELEONS IS FINALLY HERE and I got EARLY ACCESS *ROBLOX POKEMON*</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/135338626509366" target="_blank" rel="noreferrer noopener">Place · 135338626509366 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UChd1FPXykD4pust3ljzq6hQ" target="_blank" rel="noreferrer noopener">Thinknoodles ↗</a><span class="note">20 Dec 2026 20:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=koCaf-tBk40" target="_blank" rel="noreferrer noopener"><b>NEW HELLO NEIGHBOR GAME?! (Feather cage)</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCRkuUgtDAL4XSU5jB40J_wA" target="_blank" rel="noreferrer noopener">Foltyn ↗</a><span class="note">20 Dec 2026 18:32</span></td>
+<td><a href="https://www.youtube.com/watch?v=208FA4tRMe0" target="_blank" rel="noreferrer noopener"><b>ROBLOX SAY CHEESE.. (ALL ENDINGS)</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked chart"><td class="date"><a href="https://www.youtube.com/channel/UCrkfdiZ4pF3f5waQaJtjXew" target="_blank" rel="noreferrer noopener">GWK ↗</a><span class="note">20 Dec 2026 18:05</span></td>
+<td><a href="https://www.youtube.com/watch?v=IXDW2D7er_0" target="_blank" rel="noreferrer noopener"><b>I Was Babysitting When SANTA Tried to Break In.. (Roblox)</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/71589465531690" target="_blank" rel="noreferrer noopener">Santa Doesn&#x27;t Knock [HORROR] · 71589465531690 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCquKkmifC6eDU-bbKxqjJgw" target="_blank" rel="noreferrer noopener">TanqR ↗</a><span class="note">20 Dec 2026 17:03</span></td>
+<td><a href="https://www.youtube.com/watch?v=fKg_wEXOrTY" target="_blank" rel="noreferrer noopener"><b>so my favorite game is now on ROBLOX..</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UChd1FPXykD4pust3ljzq6hQ" target="_blank" rel="noreferrer noopener">Thinknoodles ↗</a><span class="note">20 Dec 2026 12:11</span></td>
+<td><a href="https://www.youtube.com/watch?v=Ov1v1u1gAQc" target="_blank" rel="noreferrer noopener"><b>Reacting to THE MOST-VIRAL IN THIS TOWN Videos!</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCm-X6o81nRsXQTmqpyArkBQ" target="_blank" rel="noreferrer noopener">Flamingo ↗</a><span class="note">20 Dec 2026 02:47</span></td>
+<td><a href="https://www.youtube.com/watch?v=CfJszMtKQQQ" target="_blank" rel="noreferrer noopener"><b>This Roblox game made me sh#t myself</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/122110802796804" target="_blank" rel="noreferrer noopener">Place · 122110802796804 ↗</a></td></tr><tr data-flags="linked chart"><td class="date"><a href="https://www.youtube.com/channel/UCrkfdiZ4pF3f5waQaJtjXew" target="_blank" rel="noreferrer noopener">GWK ↗</a><span class="note">20 Dec 2026 01:23</span></td>
+<td><a href="https://www.youtube.com/watch?v=aRRBgn6WEUo" target="_blank" rel="noreferrer noopener"><b>I Found Minnie Mouse’s WEDDING Photo.. (MOUSE Chapter 2)</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/81688312343760" target="_blank" rel="noreferrer noopener">MOUSE [CHAPTERS 1 &amp; 2] · 81688312343760 ↗</a></td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCRkuUgtDAL4XSU5jB40J_wA" target="_blank" rel="noreferrer noopener">Foltyn ↗</a><span class="note">19 Dec 2026 21:45</span></td>
+<td><a href="https://www.youtube.com/watch?v=FRvuovuyUhE" target="_blank" rel="noreferrer noopener"><b>ROBLOX IN THIS WORLD..</b> ↗</a></td><td class="links">—</td></tr><tr data-flags=""><td class="date"><a href="https://www.youtube.com/channel/UCquKkmifC6eDU-bbKxqjJgw" target="_blank" rel="noreferrer noopener">TanqR ↗</a><span class="note">19 Dec 2026 20:35</span></td>
+<td><a href="https://www.youtube.com/watch?v=G1YT4FRviWE" target="_blank" rel="noreferrer noopener"><b>Voxel Wars is actually AMAZING..</b> ↗</a></td><td class="links">—</td></tr><tr data-flags="linked"><td class="date"><a href="https://www.youtube.com/channel/UCUk7VggtJdo9XYTy3Z5QVAw" target="_blank" rel="noreferrer noopener">ItsFunneh ↗</a><span class="note">19 Dec 2026 20:00</span></td>
+<td><a href="https://www.youtube.com/watch?v=O_YYuWCFRBo" target="_blank" rel="noreferrer noopener"><b>THE GRINCH STOLE CHRISTMAS! Roblox Story!</b> ↗</a></td><td class="links"><a href="https://www.roblox.com/games/7331430458" target="_blank" rel="noreferrer noopener">Place · 7331430458 ↗</a></td></tr></tbody></table>
+<div class="empty" hidden>No matches. Try another term or clear the filter.</div></div></div></section>
+</main><footer>Original ranks are preserved. Gaps can reflect sponsored or excluded entries.
+A dash means no match in the captured rows. Charts show popularity and movement at capture. They cannot establish retention, enjoyment or where traffic came from.</footer>
+<script nonce="211a5310a403728473ce61a40d74b178">
+for (const box of document.querySelectorAll('[data-filter]')) {
+  const input = box.querySelector('input'), select = box.querySelector('select');
+  const rows = [...box.querySelectorAll('tbody tr')];
+  function filter() {
+    const terms = input.value.toLowerCase().trim().split(/\s+/);
+    let n = 0;
+    for (const row of rows) {
+      const text = row.textContent.toLowerCase();
+      const match = !select.value || row.dataset.flags.split(' ').includes(select.value);
+      row.hidden = !match || !terms.every(word => text.includes(word));
+      if (!row.hidden) n++;
+    }
+    box.querySelector('output').textContent = n + ' of ' + rows.length;
+    box.querySelector('.print-filter').textContent =
+      select.selectedOptions[0].textContent + (input.value.trim() ? ' · Search “' + input.value.trim() + '”' : '') +
+      ' · Showing ' + n + ' of ' + rows.length + ' rows';
+    box.querySelector('.empty').hidden = n !== 0;
+    box.querySelector('.scroll').scrollTop = 0;
+  }
+  input.addEventListener('input', filter);
+  select.addEventListener('change', filter);
+  filter();
+}
+</script></body></html>

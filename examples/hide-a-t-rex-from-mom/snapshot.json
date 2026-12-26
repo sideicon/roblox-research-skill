@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "startedUtc": "2026-12-26T19:25:01Z",
+  "requests": [
+    {
+      "kind": "place 94916318916766",
+      "url": "https://apis.roblox.com/universes/v1/places/94916318916766/universe",
+      "httpDate": "Sat, 26 Dec 2026 19:25:02 GMT",
+      "retrievedUtc": "2026-12-26T19:25:01Z"
+    },
+    {
+      "kind": "place 105099067392972",
+      "url": "https://apis.roblox.com/universes/v1/places/105099067392972/universe",
+      "httpDate": "Sat, 26 Dec 2026 19:25:02 GMT",
+      "retrievedUtc": "2026-12-26T19:25:01Z"
+    },
+    {
+      "kind": "place 91608568201297",
+      "url": "https://apis.roblox.com/universes/v1/places/91608568201297/universe",
+      "httpDate": "Sat, 26 Dec 2026 19:25:02 GMT",
+      "retrievedUtc": "2026-12-26T19:25:01Z"
+    },
+    {
+      "kind": "place 79899177267858",
+      "url": "https://apis.roblox.com/universes/v1/places/79899177267858/universe",
+      "httpDate": "Sat, 26 Dec 2026 19:25:02 GMT",
+      "retrievedUtc": "2026-12-26T19:25:02Z"
+    },
+    {
+      "kind": "place 107778070777162",
+      "url": "https://apis.roblox.com/universes/v1/places/107778070777162/universe",
+      "httpDate": "Sat, 26 Dec 2026 19:25:02 GMT",
+      "retrievedUtc": "2026-12-26T19:25:02Z"
+    },
+    {
+      "kind": "place 86473586185495",
+      "url": "https://apis.roblox.com/universes/v1/places/86473586185495/universe",
+      "httpDate": "Sat, 26 Dec 2026 19:25:02 GMT",
+      "retrievedUtc": "2026-12-26T19:25:02Z"
+    },
+    {
+      "kind": "place 109520242064017",
+      "url": "https://apis.roblox.com/universes/v1/places/109520242064017/universe",
+      "httpDate": "Sat, 26 Dec 2026 19:25:02 GMT",
+      "retrievedUtc": "2026-12-26T19:25:02Z"
+    },
+    {
+      "kind": "place 115294138309655",
+      "url": "https://apis.roblox.com/universes/v1/places/115294138309655/universe",
+      "httpDate": "Sat, 26 Dec 2026 19:25:03 GMT",
+      "retrievedUtc": "2026-12-26T19:25:02Z"
+    },
+    {
+      "kind": "place 71589465531690",
+      "url": "https://apis.roblox.com/universes/v1/places/71589465531690/universe",
+      "httpDate": "Sat, 26 Dec 2026 19:25:02 GMT",
+      "retrievedUtc": "2026-12-26T19:25:02Z"
+    },
+    {
+      "kind": "place 920587237",
+      "url": "https://apis.roblox.com/universes/v1/places/920587237/universe",
+      "httpDate": "Sat, 26 Dec 2026 19:25:03 GMT",
+      "retrievedUtc": "2026-12-26T19:25:02Z"
+    },
+    {
+      "kind": "place 122110802796804",
+      "url": "https://apis.roblox.com/universes/v1/places/122110802796804/universe",
+      "httpDate": "Sat, 26 Dec 2026 19:25:02 GMT",
+      "retrievedUtc": "2026-12-26T19:25:02Z"
+    },
+    {
+      "kind": "place 135338626509366",
+      "url": "https://apis.roblox.com/universes/v1/places/135338626509366/universe",
+      "httpDate": "Sat, 26 Dec 2026 19:25:02 GMT",
+      "retrievedUtc": "2026-12-26T19:25:03Z"
+    },
+    {
+      "kind": "games",
+      "url": "https://games.roblox.com/v1/games?universeIds=10780276483,9322514199,10769014381,10772740216,10563114921,10774649708,10774788635,10779440287,10789991794,383310974,10774954920,10066492989",
+      "httpDate": "Sat, 26 Dec 2026 19:25:03 GMT",
+      "retrievedUtc": "2026-12-26T19:25:03Z"
+    },
+    {
+      "kind": "icons",
+      "url": "https://thumbnails.roblox.com/v1/places/gameicons?placeIds=94916318916766,105099067392972,91608568201297,79899177267858,107778070777162,86473586185495,109520242064017,115294138309655,71589465531690,920587237,122110802796804,135338626509366&size=150x150&format=Png&isCircular=false",
+      "httpDate": "Sat, 26 Dec 2026 19:25:04 GMT",
+      "retrievedUtc": "2026-12-26T19:25:03Z"
+    },
+    {
+      "kind": "gallery",
+      "url": "https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=10780276483,9322514199,10769014381,10772740216,10563114921,10774649708,10774788635,10779440287,10789991794,383310974,10774954920,10066492989&countPerUniverse=1&defaults=false&size=768x432&format=Png&isCircular=false",
+      "httpDate": "Sat, 26 Dec 2026 19:25:04 GMT",
+      "retrievedUtc": "2026-12-26T19:25:03Z"
+    }
+  ],
+  "games": [
+    {
+      "universeId": 10780276483,
+      "inputPlaces": [
+        94916318916766
+      ],
+      "rootPlaceId": 94916318916766,
+      "listing": "https://www.roblox.com/games/94916318916766",
+      "name": "Mouse Hide & Seek",
+      "creator": "KGGames x Cat & Mouse",
+      "playing": 44806,
+      "visits": 25914057,
+      "icon": {
+        "state": "Completed",
+        "targetId": 94916318916766,
+        "url": "https://tr.rbxcdn.com/180DAY-df3f98e168c5fc317367fb70caf90320/150/150/Image/Png/noFilter"
+      },
+      "gallery": {
+        "state": "Completed",
+        "targetId": 91293627539046,
+        "url": "https://tr.rbxcdn.com/180DAY-3f53a99defe62a49371996431a7932c4/768/432/Image/Png/noFilter"
+      }
+    },
+    {
+      "universeId": 9322514199,
+      "inputPlaces": [
+        105099067392972
+      ],
+      "rootPlaceId": 105099067392972,
+      "listing": "https://www.roblox.com/games/105099067392972",
+      "name": "Hide From Mom! 🤫",
+      "creator": "Silly Pixel Studios",
+      "playing": 86,
+      "visits": 11714633,
+      "icon": {
+        "state": "Completed",
+        "targetId": 105099067392972,
+        "url": "https://tr.rbxcdn.com/180DAY-18fafc8e9423a6b8ec7c9bd6051ea20b/150/150/Image/Png/noFilter"
+      },
+      "gallery": {
+        "state": "Completed",
+        "targetId": 105646383017328,
+        "url": "https://tr.rbxcdn.com/180DAY-0044e854117408335635d22bf70f5a3d/768/432/Image/Png/noFilter"
+      }
+    },
+    {
+      "universeId": 10769014381,
+      "inputPlaces": [
+        91608568201297
+      ],
+      "rootPlaceId": 91608568201297,
+      "listing": "https://www.roblox.com/games/91608568201297",
+      "name": "[RELEASE] Hide A Pet",
+      "creator": "kids don’t sleep club",
+      "playing": 0,
+      "visits": 593,
+      "icon": {
+        "state": "Completed",
+        "targetId": 91608568201297,
+        "url": "https://tr.rbxcdn.com/180DAY-9ff4dc90e361fc33a22832c05ae4188e/150/150/Image/Png/noFilter"
+      },
+      "gallery": {
+        "state": "Completed",
+        "targetId": 99569924741525,
+        "url": "https://tr.rbxcdn.com/180DAY-7bdcbd34671f14479c8ccbaf5727bd23/768/432/Image/Png/noFilter"
+      }
+    },
+    {
+      "universeId": 10772740216,
+      "inputPlaces": [
+        79899177267858
+      ],
+      "rootPlaceId": 79899177267858,
+      "listing": "https://www.roblox.com/games/79899177267858",
+      "name": "[🎅] Hide & Block⛏️",
+      "creator": "Hide & Block",
+      "playing": 4165,
+      "visits": 31095687,
+      "icon": {
+        "state": "Completed",
+        "targetId": 79899177267858,
+        "url": "https://tr.rbxcdn.com/180DAY-fabcc4d1f7a3b5abda69774b5d313fd2/150/150/Image/Png/noFilter"
+      },
+      "gallery": {
+        "state": "Completed",
+        "targetId": 77031983378899,
+        "url": "https://tr.rbxcdn.com/180DAY-8017d1da7a17bbccf05f6fc5f246527e/768/432/Image/Png/noFilter"
+      }
+    },
+    {
+      "universeId": 10563114921,
+      "inputPlaces": [
+        107778070777162
+      ],
+      "rootPlaceId": 107778070777162,
+      "listing": "https://www.roblox.com/games/107778070777162",
+      "name": "Steal An Egg",
+      "creator": "and Collect Rare Pets",
+      "playing": 508550,
+      "visits": 14079216675,
+      "icon": {
+        "state": "Completed",
+        "targetId": 107778070777162,
+        "url": "https://tr.rbxcdn.com/180DAY-7b7563bcfaa4958daf9ffe7bec50ae10/150/150/Image/Png/noFilter"
+      },
+      "gallery": {
+        "state": "Completed",
+        "targetId": 119722099122044,
+        "url": "https://tr.rbxcdn.com/180DAY-875b2a6dc156ce6dd64eb637e73238ce/768/432/Image/Png/noFilter"
+      }
+    },
+    {
+      "universeId": 10774649708,
+      "inputPlaces": [
+        86473586185495
+      ],
+      "rootPlaceId": 86473586185495,
+      "listing": "https://www.roblox.com/games/86473586185495",
+      "name": " Chop a Tree and Grow an Egg [🎄]",
+      "creator": "CloudyHouse Studio",
+      "playing": 227572,
+      "visits": 141961612,
+      "icon": {
+        "state": "Completed",
+        "targetId": 86473586185495,
+        "url": "https://tr.rbxcdn.com/180DAY-1e2ddabde32d4d0a0247d4bcd8cdc8be/150/150/Image/Png/noFilter"
+      },
+      "gallery": {
+        "state": "Completed",
+        "targetId": 126812373893549,
+        "url": "https://tr.rbxcdn.com/180DAY-eb18083315bb73ba27feac30f776db66/768/432/Image/Png/noFilter"
+      }
+    },
+    {
+      "universeId": 10774788635,
+      "inputPlaces": [
+        109520242064017
+      ],
+      "rootPlaceId": 109520242064017,
+      "listing": "https://www.roblox.com/games/109520242064017",
+      "name": "💰 Sneaky Thief [🎁]",
+      "creator": "Hidden Atelier",
+      "playing": 46740,
+      "visits": 20142055,
+      "icon": {
+        "state": "Completed",
+        "targetId": 109520242064017,
+        "url": "https://tr.rbxcdn.com/180DAY-0c3184ff8e73212037f2ed458b042269/150/150/Image/Png/noFilter"
+      },
+      "gallery": {
+        "state": "Completed",
+        "targetId": 74268007134186,
+        "url": "https://tr.rbxcdn.com/180DAY-1cc42e9cf9259d97467c31091e62535e/768/432/Image/Png/noFilter"
+      }
+    },
+    {
+      "universeId": 10779440287,
+      "inputPlaces": [
+        115294138309655
+      ],
+      "rootPlaceId": 115294138309655,
+      "listing": "https://www.roblox.com/games/115294138309655",
+      "name": "GOOF [HORROR]",
+      "creator": "Idealistic Studios",
+      "playing": 55039,
+      "visits": 53445843,
+      "icon": {
+        "state": "Completed",
+        "targetId": 115294138309655,
+        "url": "https://tr.rbxcdn.com/180DAY-599d5f52c9b7326262606277047200a6/150/150/Image/Png/noFilter"
+      },
+      "gallery": {
+        "state": "Completed",
+        "targetId": 80328376037904,
+        "url": "https://tr.rbxcdn.com/180DAY-3bac02467a25f8e9816b2cb082b3880b/768/432/Image/Png/noFilter"
+      }
+    },
+    {
+      "universeId": 10789991794,
+      "inputPlaces": [
+        71589465531690
+      ],
+      "rootPlaceId": 71589465531690,
+      "listing": "https://www.roblox.com/games/71589465531690",
+      "name": "Santa Doesn't Knock [HORROR]",
+      "creator": "VENEBRIS",
+      "playing": 18849,
+      "visits": 19906134,
+      "icon": {
+        "state": "Completed",
+        "targetId": 71589465531690,
+        "url": "https://tr.rbxcdn.com/180DAY-ebc82d51f1dfe317f848e3c1d15eebfb/150/150/Image/Png/noFilter"
+      },
+      "gallery": {
+        "state": "Completed",
+        "targetId": 106418383395633,
+        "url": "https://tr.rbxcdn.com/180DAY-a8fc4000b93432adfb68d2fe34087d2c/768/432/Image/Png/noFilter"
+      }
+    },
+    {
+      "universeId": 383310974,
+      "inputPlaces": [
+        920587237
+      ],
+      "rootPlaceId": 920587237,
+      "listing": "https://www.roblox.com/games/920587237",
+      "name": "[🎄] Adopt Me!",
+      "creator": "Uplift Games",
+      "playing": 391445,
+      "visits": 46020599257,
+      "icon": {
+        "state": "Completed",
+        "targetId": 920587237,
+        "url": "https://tr.rbxcdn.com/180DAY-36b8b0ef2dc6037a4698801cc7ce4896/150/150/Image/Png/noFilter"
+      },
+      "gallery": {
+        "state": "Completed",
+        "targetId": 119221770024829,
+        "url": "https://tr.rbxcdn.com/180DAY-2468604028364e16530130dd1673d5a3/768/432/Image/Png/noFilter"
+      }
+    },
+    {
+      "universeId": 10774954920,
+      "inputPlaces": [
+        122110802796804
+      ],
+      "rootPlaceId": 122110802796804,
+      "listing": "https://www.roblox.com/games/122110802796804",
+      "name": "[Pt 2] Horror Stories [The Hob]",
+      "creator": "TheBlackout Group",
+      "playing": 76798,
+      "visits": 154002329,
+      "icon": {
+        "state": "Completed",
+        "targetId": 122110802796804,
+        "url": "https://tr.rbxcdn.com/180DAY-0478c033e52ef4e53c6071057dc2d133/150/150/Image/Png/noFilter"
+      },
+      "gallery": {
+        "state": "Completed",
+        "targetId": 129958266807915,
+        "url": "https://tr.rbxcdn.com/180DAY-fe348b0c60f0701681864b8877c7c330/768/432/Image/Png/noFilter"
+      }
+    },
+    {
+      "universeId": 10066492989,
+      "inputPlaces": [
+        135338626509366
+      ],
+      "rootPlaceId": 135338626509366,
+      "listing": "https://www.roblox.com/games/135338626509366",
+      "name": "Eleons [🎉BETA]",
+      "creator": "Eleon Co.",
+      "playing": 13499,
+      "visits": 5994885,
+      "icon": {
+        "state": "Completed",
+        "targetId": 135338626509366,
+        "url": "https://tr.rbxcdn.com/180DAY-d2889cca28c14f6a1d8fbc39b3746214/150/150/Image/Png/noFilter"
+      },
+      "gallery": {
+        "state": "Completed",
+        "targetId": 136800723856481,
+        "url": "https://tr.rbxcdn.com/180DAY-d924a849b130a5c6f2c2d51125934f8f/768/432/Image/Png/noFilter"
+      }
+    }
+  ],
+  "issues": [],
+  "countsRetrievedUtc": "2026-12-26T19:25:03Z",
+  "finishedUtc": "2026-12-26T19:25:03Z"
+}

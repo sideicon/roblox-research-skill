@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which end is safe? · Hide a T-Rex From Mom!</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#102e38;--teal:#006c60;--line:#c9dad7;--quiet:#47616a}
+body{margin:0;font:16px/1.48 system-ui,sans-serif;color:var(--ink);background:#f0f6f4}
+header{background:#0b3138;color:white}
+.wrap{width:min(980px,93%);margin:auto}
+header .wrap{padding:23px 0 26px}
+.brand,nav,.foot,.phase,.pager{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-size:14px;color:#c6e0dc}.brand b{color:white}.brand i{width:20px;height:20px;border:5px solid #96efbd;border-radius:5px;transform:rotate(13deg)}
+h1,h2,p{margin:0}h1{font-size:clamp(31px,5vw,50px);letter-spacing:-.045em;line-height:1.1;margin:17px 0 9px}header p{color:#d7e7e6;max-width:720px}nav{margin:20px 0 14px;gap:8px}
+button{background:white;border:1px solid #a8c2be;color:#0b5052;border-radius:11px;padding:10px 15px;min-height:44px;font:inherit;font-weight:650;cursor:pointer}
+button:hover{background:#e2f3ed}
+button[aria-pressed=true],#next{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,input:focus-visible{outline:3px solid #a15405;outline-offset:3px}button:disabled{color:#627a79;background:#e8efed;cursor:default}
+article{background:white;border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.scene{background:#142e43;padding:20px 16px 12px;color:white}
+.phase,.foot{justify-content:space-between}.phase{font-size:14px;margin:0 9px}.phase span{color:#b6cfd8}
+svg{display:block;width:100%;max-width:770px;margin:0 auto}
+.phase b{color:#ffe0a0}
+.copy{padding:20px 25px 23px}
+h2{letter-spacing:-.025em;font-size:clamp(22px,3vw,29px);line-height:1.19;margin-bottom:8px}
+#description{max-width:780px;font-size:17px}
+#lesson{border-left:4px solid #209279;margin-top:14px;padding:7px 12px;background:#ecf7f1;color:#19463f}
+#error:checked~span{font-weight:650}.miss #lesson{border-color:#ba4520;background:#fff0e6;color:#7b2710}
+label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px}
+input{width:20px;height:20px;accent-color:var(--teal)}
+.foot{margin-top:18px;padding-top:13px;border-top:1px solid #e1eae7}
+footer{color:var(--quiet);font-size:14px;padding:15px 0 24px}
+@media(max-width:540px){.copy{padding:18px 15px}nav button{font-size:14px;flex:1;padding:7px 5px}.phase{margin:0 4px;font-size:13px}.phase span{width:100%}.scene{padding:14px 5px 9px}.foot{gap:4px}.pager{width:100%}.pager button{flex:auto}#description{font-size:16px}header .wrap{padding:18px 0}.brand{gap:8px}.brand span{font-size:12px}}
+@media print{body{background:white}header{color:#102e38;background:white}header p,.brand,.brand b{color:#102e38}.foot,nav{display:none}article{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<header><div class="wrap">
+<div class="brand"><i aria-hidden="true"></i><b>Roblox Research</b><span>Design walkthrough</span></div>
+<h1>Which end is safe?</h1>
+<p>Rex is longer than the bed. Tucking his tail on the right exposes his nose on the left. Compare three plans and see exactly when Mom could catch him.</p>
+</div></header>
+<main class="wrap">
+<noscript>This walkthrough uses local JavaScript. The same rules and outcomes are in Brief.md.</noscript>
+<nav aria-label="Choose a plan">
+<button aria-pressed="true">Easy escape</button>
+<button aria-pressed="false">Rabbit rescue</button>
+<button aria-pressed="false">Double take</button>
+</nav>
+<article>
+<div class="scene">
+<div class="phase"><span id="frame">Step 1</span><b id="look"></b></div>
+<svg viewBox="0 0 820 272" role="img" aria-labelledby="diagram">
+<title id="diagram">A bed between two possible hiding spots</title>
+<defs>
+<pattern id="stripes" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="4" height="13" fill="#ffc964" opacity=".18"/></pattern>
+<g id="spot"><rect width="192" height="178" rx="25" fill="url(#stripes)" stroke="#ffd48d" stroke-width="3" stroke-dasharray="9 7"/>
+<g transform="translate(96,0)" stroke="#ffda8a" fill="#142e43" stroke-width="4"><path d="M-26 0Q0-28 26 0Q0 28-26 0Z"/><circle r="7" fill="#ffda8a" stroke="none"/></g></g>
+</defs>
+<rect x="16" y="34" width="192" height="178" rx="25" fill="#20445a"/>
+<rect x="612" y="34" width="192" height="178" rx="25" fill="#20445a"/>
+<use id="left" href="#spot" x="16" y="34"/><use id="right" href="#spot" x="612" y="34"/>
+<g id="nose">
+<path d="M245 109L176 93Q162 62 135 75L105 103 65 102Q40 102 40 128L40 143Q40 174 70 177L165 177 224 190Z" fill="#99df54" stroke="#213841" stroke-width="5"/>
+<path d="M46 149L128 151Q143 151 148 142" fill="none" stroke="#174749" stroke-width="5" stroke-linecap="round"/>
+<path d="M84 152l8 13 9-13M111 152l8 13 9-13" fill="white"/>
+<ellipse cx="140" cy="109" rx="20" ry="23" fill="white"/><circle cx="132" cy="111" r="11" fill="#123443"/><circle cx="63" cy="123" r="5" fill="#436527"/>
+<path d="M119 87L145 78" stroke="#174749" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="tail"><path d="M575 103Q712 163 760 87Q778 65 781 94Q765 202 574 191Z" fill="#a0e456" stroke="#233c45" stroke-width="5"/>
+<path d="M623 124l11 43 14-36M671 134l10 33 11-32M714 128l13 20 1-25" fill="#408854"/></g>
+<rect x="211" y="97" width="398" height="116" rx="14" fill="#8c563a"/>
+<rect x="209" y="82" width="402" height="106" rx="16" fill="#ecbb7c"/>
+<rect x="218" y="67" width="384" height="100" rx="19" fill="#e1f2f7"/>
+<rect x="232" y="52" width="107" height="38" rx="16" fill="white" transform="rotate(-5 252 53)"/>
+<path d="M332 67H589Q619 67 619 96V173H310V91Q310 67 332 67Z" fill="#3e85e0"/>
+<rect x="309" y="72" width="42" height="101" rx="6" fill="#70aff6"/>
+<text x="463" y="133" text-anchor="middle" font-size="32" font-weight="700" fill="white" letter-spacing="2">BED</text>
+<g id="hamper" transform="translate(625 0)">
+<path d="M7 99L20 195H147L161 99Z" fill="#ffb44c" fill-opacity=".21" stroke="#ffc365" stroke-width="5"/>
+<rect x="2" y="77" width="164" height="26" rx="11" fill="#ffc365"/>
+<path d="M23 189H144M42 181v-65M124 181v-65" stroke="#ffc365" stroke-width="4" opacity=".7"/>
+<circle cx="39" cy="202" r="9" fill="#ffd699"/><circle cx="128" cy="202" r="9" fill="#ffd699"/>
+<g id="ears" fill="#ff95b6" stroke="#ffd6e2" stroke-width="3">
+<ellipse cx="123" cy="67" rx="8" ry="17" transform="rotate(22 123 67)"/><ellipse cx="103" cy="66" rx="8" ry="18" transform="rotate(-16 103 66)"/></g>
+</g>
+<g text-anchor="middle" fill="#f2fbff" font-weight="650" font-size="26"><text x="112" y="251" id="lt"></text><text x="708" y="251" id="rt"></text></g>
+</svg>
+</div>
+<div class="copy">
+<div aria-live="polite" aria-atomic="true"><h2 id="title"></h2><p id="description"></p><p id="lesson"></p></div>
+<div class="foot">
+<label><input id="error" type="checkbox"><span>Show a mistake</span></label>
+<div class="pager"><button id="back">Back</button><button id="next">Next step →</button></div>
+</div>
+</div>
+</article>
+<footer>Design diagram · The eye and stripes mark Mom’s view. The orange basket is drawn transparent so you can see behind it. Pink ears mark the rabbit. This is a proposed sequence. No playtest data is recorded.</footer>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+let plan=0, step=0;
+const options=[...document.querySelectorAll('nav button')];
+function render(){
+ const rescue=plan!==0, double=plan===2, miss=byId('error').checked;
+ const last=double?3:2;
+ const basket=rescue?'left':'right', other=rescue?'right':'left';
+ let end=step===2?other:basket;
+ let look=['both','none',basket,other][step];
+ let title='',desc='',why='';
+ if(step===0){
+   if(miss)end=other;
+   title=miss?'Right idea, wrong end':rescue?'Hide the nose beside the rabbit':'Leave the tail where it is';
+   desc=miss?'The basket covers an empty spot. Mom can see the other end sticking out as soon as she opens the door.':
+     rescue?'Shove the tail in. Roll the basket left so the snout is behind it. The lid stays shut until Mom turns.':
+     'Roll the basket to the right. From the doorway, Mom sees the basket in front of the tail. The lid stays shut.';
+   why=miss?'Test the setup. Can a newcomer explain why this position fails?':
+     rescue?'Only the mouth can grab the rabbit from the top tray. Taking this route is a choice.':'This is enough to get Rex upstairs. His rabbit will go through the wash.';
+ }else if(step===1){
+   if(miss)end=other;
+   title=miss?(rescue?'A safe escape can miss the toy':'The risky part was waiting too long'):rescue?'Open the lid while she turns':'Use the whole walk';
+   desc=miss?(rescue?'Rex moved away before his bite finished. He can still escape, but the rabbit stays behind.':'Rex is still behind the basket as Mom approaches. A shove after her next check will be too late.'):
+     rescue?'The kid flips the lid. Rex takes one second to grab the rabbit, then tucks his nose. The squeak brings Mom over faster.':'As soon as Mom turns, push the tail in. His nose will pop out on the left. There is no reason to wait.';
+   why=miss?(rescue?'Record a cancelled grab separately from getting caught.':'Check whether the player saw the approach marker before blaming their timing.'):'The grab is optional. A shove cancels it if the pair needs to get out quickly.';
+   if(!rescue)end=miss?basket:other;
+ }else if(step===2){
+   if(miss)end=basket;
+   title=miss?'The basket cannot hide Rex twice':'Let Mom take the laundry';
+   desc=miss?'Mom crouches beside the basket. She can see behind it even with the lid closed. Rex is still there.':
+     'Rex now sticks out on the '+other+'. The bed blocks Mom’s view as she checks behind the basket on the '+basket+'.';
+   why=miss?'Replay from the saved setup. Show the exact end Mom saw.':double?'A slipper drops on the right. Watch where she goes next.':
+     rescue?'Once Mom leaves, Rex opens the attic and carries his rabbit to the nest.':'Once Mom leaves, pull the ladder down. A clean escape is a complete ending.';
+ }else{
+   if(miss)end=other;
+   title=miss?'The first plan fails here':'One last swap';
+   desc=miss?'The tail is still on the right. That worked on laundry night. This time Mom checks the fallen slipper on that side.':'As Mom turns toward the slipper, Rex scoots back. His nose sticks out in the empty spot where the basket used to be. The bed blocks it from view.';
+   why=miss?'Ask which cue, if any, made the extra check predictable.':'Same reward, different timing. Watch whether anyone chooses to try this after a perfect rescue.';
+ }
+ byId('left').style.display=look==='both'||look==='left'?'':'none';
+ byId('right').style.display=look==='both'||look==='right'?'':'none';
+ byId('nose').style.display=end==='left'?'':'none';
+ byId('tail').style.display=end==='right'?'':'none';
+ byId('hamper').style.display=step===3?'none':'';
+ byId('hamper').setAttribute('transform','translate('+(rescue?29:625)+' 0)');
+ byId('ears').style.display=rescue&&step>1?'none':'';
+ byId('lt').textContent=end==='left'?'Nose':'Clear';
+ byId('rt').textContent=end==='right'?'Tail':'Clear';
+ const gaze=look==='both'?'Doorway · both ends':look==='none'?'Walking · no check':'Checking the '+look+' end';
+ byId('look').textContent=gaze;
+ byId('frame').textContent=options[plan].textContent+'   /   '+(step+1)+' of '+(last+1);
+ byId('diagram').textContent=gaze+'. '+(end==='left'?'Nose on left. ':'Tail on right. ')+(step===3?'Basket removed.':'Basket on the '+basket+'.');
+ byId('title').textContent=title;byId('description').textContent=desc;byId('lesson').textContent=why;
+ document.querySelector('article').classList.toggle('miss',miss);
+ byId('back').disabled=step===0;
+ byId('next').textContent=step===last?'Start over':'Next step →';
+ options.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===plan)));
+}
+function go(i){step=i;byId('error').checked=false;render()}
+options.forEach((b,i)=>b.addEventListener('click',()=>{plan=i;go(0)}));
+byId('error').addEventListener('change',render);
+byId('back').addEventListener('click',()=>go(Math.max(0,step-1)));
+byId('next').addEventListener('click',()=>go((step+1)%(plan===2?4:3)));
+render();
+</script>
+</html>

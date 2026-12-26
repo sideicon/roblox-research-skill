@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Fun check | Roblox Research</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102d35;--dark:#0b3138;--dim:#47626a;--teal:#00695e;--mint:#def5ea;--line:#cbdcd7;--paper:#f4f6f2}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0}
+header{background:var(--dark);color:#fff}
+.wrap,main,footer{width:min(1150px,93%);margin:auto}
+.wrap{padding:26px 0 33px}
+.brand,.rowhead,.mode,.actions,.between,.title{display:flex;align-items:center;gap:12px}
+.brand{font-size:15px;font-weight:700}
+.brand small{font-weight:450;border-left:1px solid #628186;padding-left:12px;color:#c3ddde}
+.mark{display:inline-block;width:22px;height:22px;transform:rotate(12deg);border:5px solid #85ebc2;border-radius:5px}
+.between,.rowhead{justify-content:space-between;flex-wrap:wrap}
+.between{margin-top:20px}
+h1,h2,h3,p,fieldset,legend{margin:0;padding:0}
+h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.045em;line-height:1.1;margin-bottom:10px}
+h2{font-size:21px;letter-spacing:-.03em;line-height:1.25}
+h3{font-size:17px;line-height:1.3;letter-spacing:-.02em}
+header p{color:#d4e9e6}
+.badge{font-size:13px;font-weight:600;color:#9cf2cd;border:1px solid #477075;padding:6px 12px;border-radius:30px}
+main{margin:22px auto}
+form,.scene,.modeBox,fieldset,.card,.test,aside,section{min-width:0;border:0}
+.card{border:1px solid var(--line);border-radius:17px;background:white;padding:21px}
+.start{display:grid;grid-template-columns:1fr minmax(300px,39%);gap:15px 28px;align-items:end}
+label,legend{font-weight:650;font-size:15px}
+input,button,textarea{font:inherit;color:inherit}
+input[type=text],textarea{margin:6px 0 0;width:100%;padding:10px 12px;border:1px solid #96ada8;border-radius:9px;background:#fff;min-height:46px}
+input::placeholder,textarea::placeholder{color:#536c70;opacity:1}
+textarea{min-height:86px;resize:vertical;display:block}
+button,label:has(input[type=radio]){cursor:pointer}
+:focus-visible{outline:3px solid #007670;outline-offset:3px}
+.mode{background:#e5eeeb;border-radius:11px;padding:4px;gap:3px;margin-top:6px}
+.mode label{flex:1;position:relative}
+.mode span{display:block;text-align:center;padding:9px 7px;min-height:40px;border-radius:8px;color:var(--dim);font-size:14px}
+input[type=radio],.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mode input:checked+span{background:#fff;color:var(--teal);box-shadow:0 1px 4px #00292322}
+input[type=radio]:focus-visible+span{outline:3px solid #007670;outline-offset:3px}
+.note,.sub,footer{color:var(--dim);font-size:14px}
+.note{grid-column:1/-1}
+.columns{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(315px,1fr);gap:20px;margin-top:20px;align-items:start}
+.stack,#rows{display:grid;gap:15px}
+.rowhead{gap:8px;margin-bottom:15px}
+.num{background:var(--mint);border-radius:7px;color:var(--teal);font:650 14px/1.2 ui-monospace,monospace;padding:8px}
+.unknown{position:relative}
+.unknown span{display:block;color:var(--dim);font-size:13px;padding:9px 12px;border:1px solid var(--line);border-radius:20px}
+.unknown input:checked+span{color:#734711;border-color:#c79a60;background:#fff4dd}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.choices label{display:flex;position:relative;font-size:14px;font-weight:500}
+.choice{display:flex;align-items:flex-start;flex-direction:column;gap:8px;width:100%;padding:13px;border:1px solid #b4c8c4;border-radius:12px;line-height:1.4}
+.choice b{display:block;min-width:25px;line-height:25px;text-align:center;border-radius:50%;background:#e8efee;font-size:14px}
+label:hover .choice,.unknown:hover span{border-color:var(--teal);background:#f4faf6}
+input:checked+.choice{background:#ebfaf3;border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+input:checked+.choice b{background:var(--teal);color:white}
+input:checked+.choice b:after{content:" ✓"}
+input:checked+.choice b{padding:0 7px;border-radius:20px}
+.memo{display:block;margin-top:12px;font-size:14px}
+.memo input{font-size:16px;font-weight:400}
+aside{display:grid;gap:15px}
+.summary{background:#e0f2eb;border-color:#bcded2}
+.eyebrow{color:#13584e;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:12px}
+#score{font-size:clamp(26px,3.3vw,39px);font-weight:750;line-height:1.25;letter-spacing:-.04em;margin:6px 0 3px;font-variant-numeric:tabular-nums}
+#coverage{font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:15px 0}
+.steps a{display:grid;place-items:center;color:var(--dim);background:#fff;border:1px dashed #9ab3ad;border-radius:8px;min-height:42px;text-decoration:none;font-weight:700}
+.steps a.done{background:var(--teal);color:white;border-color:var(--teal);border-style:solid}
+.steps a:hover{text-decoration:underline}
+.test{border-top:1px solid #b1d3c8;padding-top:16px;margin-top:16px}
+.test h3{margin:5px 0 8px}
+.test p{font-size:15px}
+.test p+p{margin-top:10px}
+.plan label{display:block;margin-top:15px}
+.plan .sub,.ratings .sub{margin-top:8px}
+.ratings label{display:block;margin-top:16px}
+#median{font-size:16px;margin-top:10px;font-weight:650;color:var(--teal)}
+#spread{margin-top:6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#median.error{color:#a32915}
+input[aria-invalid=true]{border-color:#aa270f}
+.actions{gap:8px;flex-wrap:wrap}
+button{background:var(--teal);color:white;border:1px solid var(--teal);font-size:15px;font-weight:650;min-height:46px;padding:9px 15px;border-radius:10px}
+button:hover{background:#064c46}
+button.secondary{background:white;color:var(--teal)}
+button.secondary:hover{background:#e4f3ee}
+#download{flex:1}
+.tools p{margin-top:10px}
+#message:empty{display:none}
+footer{border-top:1px solid var(--line);padding:16px 0 28px}
+.skip{display:none;color:var(--teal);font-size:15px;font-weight:650}
+#paper{display:none}
+@media(min-width:851px) and (min-height:1100px){aside{position:sticky;top:12px}}
+@media(max-width:950px){.card{padding:16px}.choice{padding:10px}.columns{gap:14px}}
+@media(max-width:850px){.columns,.start{grid-template-columns:minmax(0,1fr)}.skip{display:inline-block;padding:12px 0 0}.columns{margin-top:12px}.badge{font-size:12px;padding:4px 9px}.wrap{padding:22px 0}.brand{gap:9px}}
+@media(max-width:600px){.choices{grid-template-columns:1fr;gap:7px}.choice{flex-direction:row;align-items:center;gap:11px;padding:10px 12px}.choice b{flex:none}.rowhead h2{font-size:18px}.rowhead{margin-bottom:10px}.mode span{font-size:13px}.title{gap:7px}.card{padding:15px}.unknown span{padding:7px 10px}.brand small{font-size:12px}.brand{font-size:14px}.mode span{padding:10px 4px}header p{font-size:15px}}
+@media print{
+  body{background:white;color:#111;font:11pt/1.4 system-ui,sans-serif}
+  header,main,footer{display:none}
+  #paper{display:block;overflow-wrap:anywhere;white-space:pre-wrap}
+  #paper h1{font-size:20pt}#paper h2{font-size:14pt;margin:14pt 0 5pt}
+  #paper section{break-inside:avoid}#paper p{margin-bottom:4pt}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><span class="mark" aria-hidden="true"></span> Roblox Research <small>Playtest worksheet</small></div>
+  <div class="between"><div><h1>Fun check</h1><p>Pick one playable moment. Find one change worth testing.</p></div><span class="badge">Offline · No autosave</span></div>
+</div></header>
+<main>
+<noscript>Enable JavaScript locally to score the five questions and export your notes. The page needs no internet connection.</noscript>
+<form id="check" autocomplete="off">
+  <div class="start card">
+    <div class="scene"><label for="scene">Game or scene</label><input id="scene" type="text" maxlength="160" placeholder="First catch at the pier · build 03 · mobile"></div>
+    <fieldset class="modeBox"><legend>What are you reviewing?</legend>
+      <div class="mode"><label><input type="radio" name="mode" value="concept" checked><span>Concept</span></label><label><input type="radio" name="mode" value="observed"><span>Observed play</span></label></div>
+    </fieldset>
+    <p class="note" id="instructions" aria-live="polite"></p>
+  </div>
+  <a class="skip" href="#results">Jump to results and export ↓</a>
+  <div class="columns">
+    <div class="stack"><div id="rows"></div>
+      <section class="card ratings" aria-labelledby="ratings-title">
+        <h2 id="ratings-title">Ask players separately</h2>
+        <p class="sub">After the task, ask each player once, “How much did you enjoy that part?” Use 1 for no enjoyment and 10 for very high enjoyment. Include people who stopped early. Leave blank if nobody answered.</p>
+        <label for="invited">Players invited · optional</label>
+        <input type="text" id="invited" inputmode="numeric" maxlength="9" placeholder="How many were asked?" aria-describedby="median">
+        <label for="ratings">Enjoyment ratings · optional</label>
+        <input type="text" id="ratings" placeholder="8, 5, 7, 9" aria-describedby="rating-help median" spellcheck="false">
+        <p id="rating-help" class="sub">Use whole numbers from 1 to 10 separated by commas or spaces. These ratings belong to the current draft and never affect the rubric.</p>
+        <p id="median" role="status"></p>
+        <p class="sub" id="spread"></p>
+      </section>
+    </div>
+    <aside aria-label="Results and retest">
+      <section class="card summary" id="results" tabindex="-1">
+        <div role="status" aria-atomic="true">
+          <h2 class="eyebrow" id="score-title"></h2><p id="score"></p><p id="coverage"></p>
+        </div>
+        <nav class="steps" aria-label="Jump to a question" id="steps"></nav>
+        <p class="sub">A custom design rubric. Every row counts equally. Only a complete set gets a total. It cannot predict popularity or individual enjoyment.</p>
+        <div class="test">
+          <div class="eyebrow" id="focus-label">Next step</div>
+          <h3 id="focus"></h3>
+          <p id="suggestion"></p>
+          <p><b>Retest</b> · <span id="probe"></span></p>
+        </div>
+      </section>
+      <section class="card plan" aria-labelledby="plan-title">
+        <h2 id="plan-title">One change to try</h2>
+        <p class="sub">Keep the rest of the scene fixed. Watch what happens before asking what felt fun.</p>
+        <label for="change">What will you change?</label>
+        <textarea id="change" rows="3" maxlength="500" placeholder="Show a ripple before the fish bites."></textarea>
+        <label for="retest">How will you know it helped?</label>
+        <textarea id="retest" rows="3" maxlength="500" placeholder="Compare unassisted catches on muted phones. Ask what players would try next."></textarea>
+      </section>
+      <section class="card tools" aria-label="Save your work">
+        <div class="actions"><button id="download" type="button">Save Markdown</button><button id="print" class="secondary" type="button">Print</button></div>
+        <p class="sub">Each mode has its own scene, notes and ratings. Export each draft you need before closing. Nothing is stored or sent by this page.</p>
+        <p id="message" role="status"></p>
+      </section>
+    </aside>
+  </div>
+</form>
+</main>
+<footer>Record the build, input device and task. Keep notes anonymous. Compare the same moment before and after the change.</footer>
+<div id="paper"></div>
+<script>
+"use strict";
+const rubric = [
+  {
+    name: "Control and clarity",
+    anchors: ["The goal or controls block the action.", "A hint or extra attempt is needed to understand it.", "The player can tell what to do and act without help."],
+    change: "Face spawn toward the first target. Give the action one clear label and an immediate pressed state.",
+    probe: "On a muted phone, count how many new players start the action without help. Record wrong taps separately."
+  },
+  {
+    name: "Meaningful agency",
+    anchors: ["The outcome is automatic or the choice has no effect.", "A decision changes little or one option always wins.", "A choice, timing or creative input changes what happens."],
+    change: "Let one decision change the next move. Try a short risky route and a longer safe one with the same reward.",
+    probe: "Ask what the other option would have changed. Watch whether the player adapts when the situation changes."
+  },
+  {
+    name: "Payoff",
+    anchors: ["The result is missing, unclear or feels unrelated.", "The result registers but matters little to the player.", "The outcome connects to the action and feels worthwhile."],
+    change: "Show a consequence where the action lands. A repaired bridge should open a route the player wanted to cross.",
+    probe: "After the action, ask what changed and which part felt worth doing. Check that the player can use the result."
+  },
+  {
+    name: "Learning or expression",
+    anchors: ["There is no room to improve or make it personal.", "A small variation appears, with little room to explore.", "Players refine a skill, discover something or express a style."],
+    change: "Show the reason for a miss or let players revise a creation without losing the previous version.",
+    probe: "Offer a fresh attempt without instructions. Watch for a deliberate adjustment and ask why it mattered."
+  },
+  {
+    name: "Desire to continue",
+    anchors: ["No reason to continue, or only a forced restart.", "The player repeats with little change or purpose.", "A voluntary next choice, or a satisfying ending to a finite story."],
+    change: "Give players a real stopping point and an optional next goal. For a short story, resolve the question the opening raised.",
+    probe: "Remove auto-restarts and bonus prompts. Count voluntary next actions, or ask story players whether the ending felt complete and why."
+  }
+];
+const el = id => document.getElementById(id);
+const make = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const form = el("check");
+const selected = name => form.elements.namedItem(name).value;
+const scores = () => rubric.map((_, i) => selected("row" + (i + 1)));
+const text = id => el(id).textContent;
+const val = id => el(id).value.trim();
+let mode = "concept";
+const drafts = new Map();
+const copy = {
+  concept: ["Design potential", "Score only what the design specifies. Leave gaps unknown. Observed play has its own separate draft."],
+  observed: ["Observed loop", "Use specific moments from a playtest or recording. Keep unobserved reactions unknown. Concept has its own separate draft."]
+};
+function option(index, value, description) {
+  const label = make("label");
+  const input = make("input");
+  input.type = "radio";
+  input.name = "row" + index;
+  input.value = value;
+  label.append(input);
+  if (value === "?") {
+    input.defaultChecked = true;
+    label.className = "unknown";
+    label.append(make("span", "? Unknown"));
+  } else {
+    const tile = make("span", undefined, "choice");
+    tile.append(make("b", value), make("span", description));
+    label.append(tile);
+  }
+  return label;
+}
+rubric.forEach((item, i) => {
+  const n = i + 1;
+  const card = make("fieldset", undefined, "card");
+  card.id = "question" + n;
+  card.tabIndex = -1;
+  card.append(make("legend", item.name, "sr"));
+  const head = make("div", undefined, "rowhead");
+  const title = make("div", undefined, "title");
+  title.append(make("span", "0" + n, "num"), make("h2", item.name));
+  head.append(title, option(n, "?"));
+  const anchors = make("div", undefined, "choices");
+  item.anchors.forEach((description, index) => anchors.append(option(n, String(index), description)));
+  const memo = make("label", "Evidence or assumption · optional", "memo");
+  const note = make("input");
+  note.type = "text";
+  note.maxLength = 240;
+  note.id = "note" + n;
+  note.placeholder = "What supports your choice?";
+  memo.append(note);
+  card.append(head, anchors, memo);
+  el("rows").append(card);
+  const jump = make("a", "?");
+  jump.href = "#" + card.id;
+  el("steps").append(jump);
+});
+function switchMode() {
+  const next = selected("mode");
+  if (mode === next) return;
+  drafts.set(mode, {
+    scene: el("scene").value, ratings: el("ratings").value, invited: el("invited").value,
+    choices: scores(),
+    notes: rubric.map((_, i) => el("note" + (i + 1)).value),
+    change: el("change").value,
+    retest: el("retest").value
+  });
+  mode = next;
+  const current = drafts.get(mode);
+  for (const id of ["scene", "ratings", "invited"]) el(id).value = current?.[id] ?? "";
+  rubric.forEach((_, i) => {
+    form.elements.namedItem("row" + (i + 1)).value = current?.choices[i] ?? "?";
+    el("note" + (i + 1)).value = current?.notes[i] ?? "";
+  });
+  el("change").value = current?.change ?? "";
+  el("retest").value = current?.retest ?? "";
+  ratings();
+}
+function evaluate() {
+  const values = scores();
+  const known = values.filter(v => v !== "?").map(Number);
+  const sum = known.reduce((a, b) => a + b, 0);
+  const full = known.length === rubric.length;
+  el("instructions").textContent = copy[mode][1];
+  el("score-title").textContent = copy[mode][0];
+  el("score").textContent = full ? sum + "/10" : known.length + " of 5 scored";
+  el("coverage").textContent = full ? "All five rows scored" : sum + (sum === 1 ? " point" : " points") + " on known rows";
+  values.forEach((v, i) => {
+    const jump = el("steps").children[i];
+    jump.textContent = v;
+    jump.classList.toggle("done", v !== "?");
+    jump.setAttribute("aria-label", rubric[i].name + ", " + (v === "?" ? "unknown" : v + " of 2"));
+  });
+  const min = Math.min(...known);
+  const weak = min < 2 ? rubric[values.indexOf(String(min))] : null;
+  const missing = rubric[values.indexOf("?")];
+  if (weak) {
+    el("focus-label").textContent = full ? "First low score" : "First low score so far";
+    el("focus").textContent = weak.name;
+    el("suggestion").textContent = weak.change;
+    el("probe").textContent = weak.probe;
+  } else if (missing) {
+    el("focus-label").textContent = "Check next";
+    el("focus").textContent = missing.name;
+    el("suggestion").textContent = mode === "concept" ? "Sketch the action and consequence. Leave the row open if you cannot yet describe it." : "Watch this part of the task without coaching. Leave the row open until you have evidence.";
+    el("probe").textContent = missing.probe;
+  } else {
+    el("focus-label").textContent = "Check your assumptions";
+    el("focus").textContent = "Would a fresh player agree?";
+    el("suggestion").textContent = "Keep a baseline. Try the same scene with one fewer prompt and watch for lost clarity.";
+    el("probe").textContent = "Ask which part felt satisfying or tedious. Investigate disagreements between your assessment and players’ answers.";
+  }
+}
+function ratings() {
+  const value = val("ratings");
+  const invited = val("invited");
+  const validScores = !value || /^(?:10|[1-9])(?:(?:\s*,\s*|\s+)(?:10|[1-9]))*$/.test(value);
+  const list = value && validScores ? value.split(/[,\s]+/).map(Number).sort((a,b) => a-b) : [];
+  const validBase = !invited || (/^(0|[1-9][0-9]{0,8})$/.test(invited) && Number(invited) >= list.length);
+  const valid = validScores && validBase;
+  el("spread").textContent = "";
+  el("invited").setAttribute("aria-invalid", String(!validBase));
+  el("ratings").setAttribute("aria-invalid", String(!validScores));
+  el("median").classList.toggle("error", !valid);
+  if (!validScores) {
+    el("median").textContent = "Use only whole numbers 1–10. Remove extra commas or other characters.";
+  } else if (!validBase) {
+    el("median").textContent = "Enter a whole number of invited players at least as large as the number of responses.";
+  } else if (!value) {
+    el("median").textContent = "No player responses entered." + (invited ? " Invited " + invited + "." : "");
+  } else {
+    const mid = Math.floor(list.length / 2);
+    const median = list.length % 2 ? list[mid] : (list[mid - 1] + list[mid]) / 2;
+    el("median").textContent = "Median enjoyment " + median + "/10 · n = " + list.length + (invited ? "/" + invited + " invited" : "");
+    const bins = new Map();
+    for (const n of list) bins.set(n, (bins.get(n) || 0) + 1);
+    el("spread").textContent = "Range " + list[0] + "–" + list[list.length-1] + " · Rating × responses · " +
+      [...bins].map(([n,count]) => n + " × " + count).join(" · ");
+  }
+  return valid;
+}
+form.addEventListener("input", event => {
+  el("message").textContent = "";
+  if (event.target.name === "mode") switchMode();
+  if (event.target.type === "radio") evaluate();
+  if (event.target.id === "ratings" || event.target.id === "invited") ratings();
+});
+form.addEventListener("submit", event => event.preventDefault());
+function entries() {
+  const values = scores();
+  const sections = [
+    ["Fun check", val("scene") || "Untitled scene", text("score-title") + " · " + text("score") + " · " + text("coverage"),
+     "Custom design rubric. Scores describe this assessment only."],
+    ...rubric.map((item,i) => [
+      (i + 1) + ". " + item.name,
+      values[i] === "?" ? "Unknown" : values[i] + "/2 · " + item.anchors[Number(values[i])],
+      val("note" + (i + 1))
+    ]),
+    ["Player enjoyment", ratings() ? text("median") : "Invalid ratings excluded.", text("spread"), "Reported separately from the rubric."],
+    [text("focus-label"), text("focus"), text("suggestion"), "Suggested retest · " + text("probe")],
+    ["My next test", "Change · " + (val("change") || "Undecided"), "Retest · " + (val("retest") || "Undecided")]
+  ];
+  return sections;
+}
+function ready() {
+  if (ratings()) return true;
+  el(el("invited").getAttribute("aria-invalid")==="true" ? "invited" : "ratings").focus();
+  el("message").textContent = "Check the invitation count and ratings before exporting.";
+  return false;
+}
+// Escape punctuation in free text, including HTML, Markdown links and embeds.
+const safe = s => s.replace(/[\r\n]+/g," ").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+  .replace(/[!#*$[\\\]^_`{|}~]/g, ch => "\\" + ch).replace(/^([+-]|\d+[.)])\s/, "\\$1 ");
+el("download").addEventListener("click", () => {
+  if (!ready()) return;
+  const lines = entries().map(([heading,...paragraphs], i) =>
+    (i ? "## " : "# ") + heading + "\n\n" + paragraphs.filter(Boolean).map(safe).join("\n\n")
+  );
+  const url = URL.createObjectURL(new Blob([lines.join("\n\n") + "\n"], {type:"text/markdown;charset=utf-8"}));
+  const link = make("a");
+  link.href = url;
+  link.download = "Fun-check-" + mode + ".md";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  el("message").textContent = "Markdown prepared for this mode. Check your downloads.";
+});
+function preparePrint() {
+  el("paper").replaceChildren();
+  entries().forEach(([heading,...paragraphs], i) => {
+    const section = make("section");
+    section.append(make(i ? "h2" : "h1", heading));
+    paragraphs.filter(Boolean).forEach(line => section.append(make("p",line)));
+    el("paper").append(section);
+  });
+}
+window.addEventListener("beforeprint", preparePrint);
+el("print").addEventListener("click", () => {
+  if (!ready()) return;
+  preparePrint();
+  window.print();
+});
+evaluate();
+ratings();
+</script>
+</body>
+</html>

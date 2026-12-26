@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Roblox Research · Start here</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f4;color:#102e37;font:16px/1.5 system-ui,sans-serif}
+header{background:#0b3138;color:white}
+.wrap{width:min(1110px,92%);margin:auto}
+header .wrap,nav,.brand,.actions,footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header .wrap{padding:17px 0;justify-content:space-between}
+.brand{gap:11px;font-size:18px;font-weight:730;letter-spacing:-.4px}
+.brand i{width:22px;height:22px;border:5px solid #94edc7;transform:rotate(12deg);border-radius:5px}
+a{color:#006f61;text-underline-offset:4px;text-decoration-thickness:1px;font-weight:650}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid #df9000;outline-offset:4px}
+nav a{color:#cef7e7;font-size:14px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:38px 0 28px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,4.4vw,62px);line-height:1.04;letter-spacing:-.052em;max-width:13ch;margin:10px 0 15px}
+.label{font-size:12px;font-weight:800;letter-spacing:1.55px;color:#08685b;text-transform:uppercase}
+.intro{color:#385560;max-width:490px;font-size:17px}
+.actions{margin-top:22px;gap:10px}
+.actions a{display:inline-flex;align-items:center;border-radius:10px;background:#007163;color:white;padding:12px 19px;text-decoration:none;min-height:47px}
+.actions a:hover{background:#00544a}
+.actions .alt{background:white;color:#075851;border:1px solid #b7cac4}
+.actions .alt:hover{background:#e3f4ef}
+.mini{margin-top:13px;font-size:14px;color:#48626b}
+figure{overflow:hidden;border-radius:18px;background:white;border:1px solid #d2e1db}
+figure img{display:block;width:100%;height:auto;aspect-ratio:1672/941;background:#1a4a61}
+figcaption{padding:15px 18px 17px}
+figcaption>a{display:block;font-size:21px;letter-spacing:-.65px;line-height:1.3;color:#112f38;margin:4px 0}
+figcaption p{font-size:15px;color:#435d65}
+h2{font-size:25px;line-height:1.2;letter-spacing:-.75px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}
+.grid a{padding:18px 18px 20px;background:white;border:1px solid #cfdfda;text-decoration:none;border-radius:14px}
+.grid a:hover{border-color:#007163;box-shadow:0 4px 14px #133f3820}
+.grid a:hover strong{text-decoration:underline}
+.grid strong{display:block;font-size:18px;letter-spacing:-.35px}
+.grid span{display:block;font-size:15px;color:#3f5962;font-weight:400;margin-top:7px}
+details{border-top:1px solid #c9dad5;padding:16px 0}
+summary{cursor:pointer;font-size:18px;font-weight:680}
+details p,details li{max-width:800px;margin:9px 0;color:#324d56}
+code{font-size:.95em;white-space:normal;overflow-wrap:anywhere;background:#dfebe6;padding:2px 5px;border-radius:4px}
+footer{font-size:13px;color:#47636a;padding:20px 0 30px;border-top:1px solid #c9dad5}
+@media(max-width:940px){.grid{grid-template-columns:1fr 1fr}.hero{gap:24px}.actions a{font-size:15px;padding:11px 15px}}
+@media(max-width:750px){.hero{grid-template-columns:1fr;padding-top:27px}h1{max-width:18ch}.intro{max-width:620px}header .wrap{gap:10px}.grid{gap:10px}.actions{margin-top:17px}nav{gap:13px}.brand{font-size:17px}nav a{font-size:13px}}
+@media(max-width:510px){.grid{grid-template-columns:1fr}.grid a{padding:14px 16px}.actions a{flex-grow:1;justify-content:center}.wrap{width:90%}}
+</style>
+<header><div class="wrap">
+<div class="brand"><i aria-hidden="true"></i>Roblox Research</div>
+<nav aria-label="Quick links"><a href="#install">Install</a><a href="#tools">Offline tools</a><a href="examples/hide-a-t-rex-from-mom/Trends.html">Explore sample data</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div>
+<p class="label">For Roblox developers</p>
+<h1>What would players do twice?</h1>
+<p class="intro">Start with a genre or a moment that feels dull. Build a prompt for your assistant, then see what a player would actually choose.</p>
+<div class="actions"><a href="skills/roblox-research/Start%20here.html?host=other">Build a prompt →</a><a class="alt" href="skills/roblox-research/Start%20here.html">Use with Codex</a></div>
+<p class="mini">Works locally. Live research needs a web-enabled assistant.</p>
+</div>
+<figure>
+<img alt="Concept art of a player trying to hide a pet dinosaur behind a bed while Mom peeks in" src="examples/hide-a-t-rex-from-mom/cover.png" width="1672" height="941">
+<figcaption><span class="label">Example · AI concept art</span><a href="examples/hide-a-t-rex-from-mom/Sightlines.html">Hide a T-Rex From Mom! →</a>
+<p>Push the tail in and the nose pops out. Step through three plans and see how Mom could catch you.</p></figcaption>
+</figure>
+</section>
+<section id="tools">
+<h2>Test a decision without installing anything</h2>
+<div class="grid">
+<a href="skills/roblox-research/assets/First%20pick.html"><strong>Would they click?</strong><span>Compare two to five pitches in a blind ballot. Give players a real option to skip.</span></a>
+<a href="skills/roblox-research/assets/Why%20play.html"><strong>Why bother?</strong><span>Follow one reward to its first use. Find out whether it gives players a reason to act.</span></a>
+<a href="skills/roblox-research/assets/Fun%20check.html"><strong>Is it fun?</strong><span>Rate one game loop. Record player feedback separately from your prediction.</span></a>
+<a href="skills/roblox-research/assets/CCU%20check.html"><strong>Why did CCU fall?</strong><span>See how player counts and time spent changed average concurrent users.</span></a>
+</div>
+</section>
+<details id="install" open><summary>Install the skill in Codex</summary>
+<p>With Python 3.9 or later, open a terminal in the folder containing this page. Run <code>py install.py</code> on Windows or <code>python3 install.py</code> on macOS or Linux.</p>
+<p>For a manual install, copy the entire <code>skills/roblox-research</code> folder into <code>~/.agents/skills/</code> or <code>%USERPROFILE%\.agents\skills\</code> on Windows. Create missing parent folders. Keep a single copy.</p>
+<p>In a fresh Codex chat, try <code>$roblox-research co-op fishing</code>. Restart Codex if the skill is missing. See the <a href="skills/roblox-research/Start%20here.html#setup">setup and troubleshooting guide</a>.</p>
+</details>
+<details id="study"><summary>Explore the December 2026 case study</summary>
+<p>Start with <a href="examples/hide-a-t-rex-from-mom/First%20pick.html">the three-pitch ballot</a> before sharing the cover with a tester. The <a href="examples/hide-a-t-rex-from-mom/Trends.html">saved charts and uploads</a> are dated. The <a href="examples/hide-a-t-rex-from-mom/Compare.html">peer art board</a> loads images from Roblox and needs a connection.</p>
+<p>For the research and playtest plan, open the Markdown files in <code>examples/hide-a-t-rex-from-mom/</code> on GitHub or in a text editor.</p>
+</details>
+<footer>Independent project · Apache 2.0 · Export worksheet notes before closing.</footer>
+</main>
+</html>
