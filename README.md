@@ -16,6 +16,8 @@ $roblox-research co-op fishing
 $skill-installer install https://github.com/sideicon/roblox-research-skill/tree/main/skills/roblox-research
 ```
 
+If the installer reports a download or certificate error, ask Codex to retry with the installer's `--method git` option, or use the ZIP below.
+
 **From a download** · [Download the ZIP](https://github.com/sideicon/roblox-research-skill/archive/refs/heads/main.zip), extract it, and open a terminal in the folder containing `install.py`. Run one command.
 
 | Windows | macOS or Linux |

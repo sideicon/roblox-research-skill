@@ -1,5 +1,6 @@
 """Offline checks for competitor snapshots, art and reward calculations."""
 import unittest, json, subprocess, tempfile, math
+from io import BytesIO
 from pathlib import Path
 import sys
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,8 +40,13 @@ class Test(unittest.TestCase):
         self.assertNotIn('url',artwork({'state':'Completed','imageUrl':'javascript:alert(1)'}))
         self.assertNotIn('url',artwork({'state':'Completed','imageUrl':'https://tr.rbxcdn.com.evil.org/x'}))
     def test_rate_limit(self):
-        def throttle(url): raise HTTPError(url,429,'Too many',{},None)
+        body = BytesIO(b"Too many")
+
+        def throttle(url):
+            raise HTTPError(url, 429, "Too many", {}, body)
+
         d=collect(targets,reader=throttle)
+        self.assertTrue(body.closed)
         self.assertFalse(d['games'])
         self.assertEqual(len(d['requests']),1)
         self.assertIn('429',str(d['issues']))

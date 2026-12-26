@@ -49,8 +49,13 @@ class Test(unittest.TestCase):
         self.assertIsNone(games[0]["playing"])
         self.assertTrue(warnings)
     def test_rate_limit(self):
-        def throttle(url):raise HTTPError(url,429,'Busy',{},None)
+        body = io.BytesIO(b"Busy")
+
+        def throttle(url):
+            raise HTTPError(url, 429, "Busy", {}, body)
+
         self.assertEqual(list(trends.charts(throttle)),[A])
+        self.assertTrue(body.closed)
     def test_injection(self):
         bad={"rank":1,"universeId":51,"rootPlaceId":31,"name":'<svg onload=alert(1)>',"genre":'<b>test</b>'}
         page=board.render(dict(schema='roblox-trends-1',charts={A:{'games':[bad]}}))
